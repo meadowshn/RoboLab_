@@ -155,6 +155,8 @@ def unpack_image_obs(obs, obs_group_name="image_obs", camera_suffix=["_camera", 
             image = tensor.cpu().numpy()
             image_dict[key] = image
             images.append(image)
+    if not images:
+        return image_dict
     combined_image = np.concatenate(images, axis=1)
     image_dict["combined_image"] = combined_image
     return image_dict

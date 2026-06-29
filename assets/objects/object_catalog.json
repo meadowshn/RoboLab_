@@ -416,6 +416,38 @@
     "dataset": "fruits_veggies"
   },
   {
+    "name": "serving_spoon",
+    "usd_path": "assets/objects/handal/green_serving_spoon.usd",
+    "prim_path": "/serving_spoon",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "utensil",
+    "description": "The serving spoon features a bright green, shallow bowl with elongated slots for draining liquids. It has a wooden handle that gives it a natural look, contrasting with the vibrant color of the spoon.",
+    "dims": [
+      0.3135524094104767,
+      0.06987539678812027,
+      0.030895398929715226
+    ],
+    "mass": 0.15000000596046448,
+    "density": 0.0,
+    "dynamic_friction": 2.0,
+    "static_friction": 2.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "handal"
+  },
+  {
     "name": "hammer",
     "usd_path": "assets/objects/handal/hammer.usd",
     "prim_path": "/hammer",
@@ -833,7 +865,7 @@
   },
   {
     "name": "salad_tongs",
-    "usd_path": "assets/objects/handal/salad_tongs.usd",
+    "usd_path": "assets/objects/handal/pink_spaghetti_spoon.usd",
     "prim_path": "/salad_tongs",
     "position": [
       0.0,
@@ -864,40 +896,8 @@
     "dataset": "handal"
   },
   {
-    "name": "serving_spoon",
-    "usd_path": "assets/objects/handal/serving_spoon.usd",
-    "prim_path": "/serving_spoon",
-    "position": [
-      0.0,
-      0.0,
-      0.0
-    ],
-    "quat_wxyz": [
-      1.0,
-      0.0,
-      0.0,
-      0.0
-    ],
-    "payload": [],
-    "rigid_body": true,
-    "static_body": false,
-    "class": "utensil",
-    "description": "The serving spoon features a bright green, shallow bowl with elongated slots for draining liquids. It has a wooden handle that gives it a natural look, contrasting with the vibrant color of the spoon.",
-    "dims": [
-      0.3135524094104767,
-      0.06987539678812027,
-      0.030895398929715226
-    ],
-    "mass": 0.15000000596046448,
-    "density": 0.0,
-    "dynamic_friction": 2.0,
-    "static_friction": 2.0,
-    "restitution": 0.10000000149011612,
-    "dataset": "handal"
-  },
-  {
     "name": "serving_spoons",
-    "usd_path": "assets/objects/handal/serving_spoons.usd",
+    "usd_path": "assets/objects/handal/red_serving_spoon.usd",
     "prim_path": "/serving_spoons",
     "position": [
       0.0,
@@ -2686,6 +2686,1446 @@
     "static_friction": 2.0,
     "restitution": 0.10000000149011612,
     "dataset": "hot3d"
+  },
+  {
+    "name": "akita_black_bowl",
+    "usd_path": "assets/objects/libero/akita_black_bowl/akita_black_bowl.usd",
+    "prim_path": "/akita_black_bowl",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.11177809908986092,
+      0.11126010119915009,
+      0.05264980133233621
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "alphabet_soup",
+    "usd_path": "assets/objects/libero/alphabet_soup/alphabet_soup.usd",
+    "prim_path": "/alphabet_soup",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "food",
+    "description": "A can of alphabet soup with a blue and yellow label.",
+    "dims": [
+      0.06605572253465652,
+      0.08355460688471794,
+      0.07112054154276848
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "basin_faucet_base",
+    "usd_path": "assets/objects/libero/basin_faucet_base/basin_faucet_base.usd",
+    "prim_path": "/basin_faucet_base",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.11356467753648758,
+      0.04251968115568161,
+      0.09312047809362411
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "basin_faucet_movable",
+    "usd_path": "assets/objects/libero/basin_faucet_movable/basin_faucet_movable.usd",
+    "prim_path": "/basin_faucet_movable",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.08030281960964203,
+      0.0330708809196949,
+      0.02565161883831024
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "basket",
+    "usd_path": "assets/objects/libero/basket/basket.usd",
+    "prim_path": "/basket",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "container",
+    "description": "An open-top wicker-style basket used in LIBERO pick-and-place tasks.",
+    "dims": [
+      0.1734120026230812,
+      0.16219399869441986,
+      0.14761299483507173
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "bbq_sauce",
+    "usd_path": "assets/objects/libero/bbq_sauce/bbq_sauce.usd",
+    "prim_path": "/bbq_sauce",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.04847410321235657,
+      0.03260942921042442,
+      0.11124671250581741
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "bigger_akita_black_bowl",
+    "usd_path": "assets/objects/libero/bigger_akita_black_bowl/bigger_akita_black_bowl.usd",
+    "prim_path": "/bigger_akita_black_bowl",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.16766715049743652,
+      0.16689015179872513,
+      0.07897469827321402
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "bigger_alphabet_soup",
+    "usd_path": "assets/objects/libero/bigger_alphabet_soup/bigger_alphabet_soup.usd",
+    "prim_path": "/bigger_alphabet_soup",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.09908358007669449,
+      0.12533191591501236,
+      0.10668081045150757
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "bigger_milk",
+    "usd_path": "assets/objects/libero/bigger_milk/bigger_milk.usd",
+    "prim_path": "/bigger_milk",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.08117392659187317,
+      0.14276835322380066,
+      0.10989321023225784
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "black_bowl",
+    "usd_path": "assets/objects/libero/black_bowl/black_bowl.usd",
+    "prim_path": "/black_bowl",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.11177809908986092,
+      0.11126010119915009,
+      0.05264980133233621
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "blue_ketchup",
+    "usd_path": "assets/objects/libero/blue_ketchup/blue_ketchup.usd",
+    "prim_path": "/blue_ketchup",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.06451375782489777,
+      0.1486077681183815,
+      0.04336818866431713
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "butter",
+    "usd_path": "assets/objects/libero/butter/butter.usd",
+    "prim_path": "/butter",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "food",
+    "description": "A stick/box of butter.",
+    "dims": [
+      0.07747602090239525,
+      0.03982928209006786,
+      0.0179522093385458
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "chefmate_8_frypan",
+    "usd_path": "assets/objects/libero/chefmate_8_frypan/chefmate_8_frypan.usd",
+    "prim_path": "/chefmate_8_frypan",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.35847900062799454,
+      0.20571700483560562,
+      0.05881400026555639
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "chocolate_pudding",
+    "usd_path": "assets/objects/libero/chocolate_pudding/chocolate_pudding.usd",
+    "prim_path": "/chocolate_pudding",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.08349759876728058,
+      0.04947175085544586,
+      0.029923309572041035
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "cookies",
+    "usd_path": "assets/objects/libero/cookies/cookies.usd",
+    "prim_path": "/cookies",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.061372801661491394,
+      0.08362138271331787,
+      0.02007608488202095
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "cream_cheese",
+    "usd_path": "assets/objects/libero/cream_cheese/cream_cheese.usd",
+    "prim_path": "/cream_cheese",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "food",
+    "description": "Cream cheese block from LIBERO benchmark (stable_hope_objects), 8oz package.",
+    "dims": [
+      0.08287224918603897,
+      0.0426881518214941,
+      0.01938491966575384
+    ],
+    "mass": 0.22699999809265137,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "glazed_rim_porcelain_ramekin",
+    "usd_path": "assets/objects/libero/glazed_rim_porcelain_ramekin/glazed_rim_porcelain_ramekin.usd",
+    "prim_path": "/glazed_rim_porcelain_ramekin",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.08931799978017807,
+      0.08907900005578995,
+      0.043330001434696896
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "green_bbq_sauce",
+    "usd_path": "assets/objects/libero/green_bbq_sauce/green_bbq_sauce.usd",
+    "prim_path": "/green_bbq_sauce",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.04847410321235657,
+      0.03260942921042442,
+      0.11124671250581741
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "green_butter",
+    "usd_path": "assets/objects/libero/green_butter/green_butter.usd",
+    "prim_path": "/green_butter",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.07747602090239525,
+      0.03982928209006786,
+      0.0179522093385458
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "green_chocolate_pudding",
+    "usd_path": "assets/objects/libero/green_chocolate_pudding/green_chocolate_pudding.usd",
+    "prim_path": "/green_chocolate_pudding",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.08349759876728058,
+      0.04947175085544586,
+      0.029923309572041035
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "green_ketchup",
+    "usd_path": "assets/objects/libero/green_ketchup/green_ketchup.usd",
+    "prim_path": "/green_ketchup",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.06451375782489777,
+      0.1486077681183815,
+      0.04336818866431713
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "ketchup",
+    "usd_path": "assets/objects/libero/ketchup/ketchup.usd",
+    "prim_path": "/ketchup",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.06451375782489777,
+      0.1486077681183815,
+      0.04336818866431713
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "macaroni_and_cheese",
+    "usd_path": "assets/objects/libero/macaroni_and_cheese/macaroni_and_cheese.usd",
+    "prim_path": "/macaroni_and_cheese",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.08645635843276978,
+      0.11639263108372688,
+      0.02812659554183483
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "milk",
+    "usd_path": "assets/objects/libero/milk/milk.usd",
+    "prim_path": "/milk",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "food",
+    "description": "A carton of milk.",
+    "dims": [
+      0.05411594919860363,
+      0.14276835322380066,
+      0.05494660511612892
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "new_salad_dressing",
+    "usd_path": "assets/objects/libero/new_salad_dressing/new_salad_dressing.usd",
+    "prim_path": "/new_salad_dressing",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.06403902173042297,
+      0.14744062721729279,
+      0.04369562119245529
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "orange_juice",
+    "usd_path": "assets/objects/libero/orange_juice/orange_juice.usd",
+    "prim_path": "/orange_juice",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "food",
+    "description": "A carton of orange juice.",
+    "dims": [
+      0.053687550127506256,
+      0.144362173974514,
+      0.054586123675107956
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "plate",
+    "usd_path": "assets/objects/libero/plate/plate.usd",
+    "prim_path": "/plate",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.13824649900197983,
+      0.13756199926137924,
+      0.01914449967443943
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "popcorn",
+    "usd_path": "assets/objects/libero/popcorn/popcorn.usd",
+    "prim_path": "/popcorn",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.06324595957994461,
+      0.042488545179367065,
+      0.01912621036171913
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "red_akita_black_bowl",
+    "usd_path": "assets/objects/libero/red_akita_black_bowl/red_akita_black_bowl.usd",
+    "prim_path": "/red_akita_black_bowl",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.11177809908986092,
+      0.11126010119915009,
+      0.05264980133233621
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "red_alphabet_soup",
+    "usd_path": "assets/objects/libero/red_alphabet_soup/red_alphabet_soup.usd",
+    "prim_path": "/red_alphabet_soup",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.06605572253465652,
+      0.08355460688471794,
+      0.07112054154276848
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "red_basket",
+    "usd_path": "assets/objects/libero/red_basket/red_basket.usd",
+    "prim_path": "/red_basket",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.1734120026230812,
+      0.16219399869441986,
+      0.14761299483507173
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "red_bowl",
+    "usd_path": "assets/objects/libero/red_bowl/red_bowl.usd",
+    "prim_path": "/red_bowl",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.08488050103187561,
+      0.08316249772906303,
+      0.035361998472581035
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "red_cream_cheese",
+    "usd_path": "assets/objects/libero/red_cream_cheese/red_cream_cheese.usd",
+    "prim_path": "/red_cream_cheese",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.08287224918603897,
+      0.0426881518214941,
+      0.01938491966575384
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "red_orange_juice",
+    "usd_path": "assets/objects/libero/red_orange_juice/red_orange_juice.usd",
+    "prim_path": "/red_orange_juice",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.053687550127506256,
+      0.144362173974514,
+      0.054586123675107956
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "red_ramekin",
+    "usd_path": "assets/objects/libero/red_ramekin/red_ramekin.usd",
+    "prim_path": "/red_ramekin",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.08931799978017807,
+      0.08907900005578995,
+      0.043330001434696896
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "red_salad_dressing",
+    "usd_path": "assets/objects/libero/red_salad_dressing/red_salad_dressing.usd",
+    "prim_path": "/red_salad_dressing",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.06403902173042297,
+      0.14744062721729279,
+      0.04369562119245529
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "salad_dressing",
+    "usd_path": "assets/objects/libero/salad_dressing/salad_dressing.usd",
+    "prim_path": "/salad_dressing",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.06403902173042297,
+      0.14744062721729279,
+      0.04369562119245529
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "simple_rack",
+    "usd_path": "assets/objects/libero/simple_rack/simple_rack.usd",
+    "prim_path": "/simple_rack",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.14000000059604645,
+      0.2780826985836029,
+      0.120895741507411
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "tomato_sauce",
+    "usd_path": "assets/objects/libero/tomato_sauce/tomato_sauce.usd",
+    "prim_path": "/tomato_sauce",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "food",
+    "description": "A can of tomato sauce with a red label.",
+    "dims": [
+      0.06646980345249176,
+      0.08284670859575272,
+      0.07019821181893349
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "white_bowl",
+    "usd_path": "assets/objects/libero/white_bowl/white_bowl.usd",
+    "prim_path": "/white_bowl",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.08488050103187561,
+      0.08316249772906303,
+      0.035361998472581035
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "yellow_bowl",
+    "usd_path": "assets/objects/libero/yellow_bowl/yellow_bowl.usd",
+    "prim_path": "/yellow_bowl",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.11177809908986092,
+      0.11126010119915009,
+      0.05264980133233621
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "yellow_cookies",
+    "usd_path": "assets/objects/libero/yellow_cookies/yellow_cookies.usd",
+    "prim_path": "/yellow_cookies",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.061372801661491394,
+      0.08362138271331787,
+      0.02007608488202095
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "yellow_milk",
+    "usd_path": "assets/objects/libero/yellow_milk/yellow_milk.usd",
+    "prim_path": "/yellow_milk",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.05411594919860363,
+      0.14276835322380066,
+      0.05494660511612892
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "yellow_plate",
+    "usd_path": "assets/objects/libero/yellow_plate/yellow_plate.usd",
+    "prim_path": "/yellow_plate",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.13824649900197983,
+      0.13756199926137924,
+      0.01914449967443943
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
+  },
+  {
+    "name": "yellow_tomato_sauce",
+    "usd_path": "assets/objects/libero/yellow_tomato_sauce/yellow_tomato_sauce.usd",
+    "prim_path": "/yellow_tomato_sauce",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "object",
+    "description": "",
+    "dims": [
+      0.06646980345249176,
+      0.08284670859575272,
+      0.07019821181893349
+    ],
+    "mass": 0.30000001192092896,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "libero"
   },
   {
     "name": "apple_01",

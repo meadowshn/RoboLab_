@@ -155,6 +155,17 @@ class DroidCfg:
 
 
 @configclass
+class DroidCfgNoCameras(DroidCfg):
+    """DroidCfg with all camera sensors removed for physics-only operation.
+
+    Drop-in replacement for DroidCfg when the RTX renderer is unavailable
+    (e.g. IOMMU-enabled bare-metal hosts). Proprioception and contact sensors
+    still work; all image observations will be absent.
+    """
+    wrist_cam = None
+
+
+@configclass
 class WristCameraCfg:
     """Introspection wrapper so the wrist camera can be passed to generate_image_obs_from_cameras.
     The scene's wrist_cam is still sourced from DroidCfg; this wrapper only exposes the name.
