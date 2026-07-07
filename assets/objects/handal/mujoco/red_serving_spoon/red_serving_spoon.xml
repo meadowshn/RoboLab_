@@ -1,0 +1,18 @@
+<mujoco model="red_serving_spoon">
+  <!-- The serving spoons feature deep red silicone heads with a smooth texture. Their long handles are made of a light-colored wood, providing a comfortable grip. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="red_serving_spoon_tex" type="2d" file="obj_000011.png"/>
+    <material name="red_serving_spoon_mat" texture="red_serving_spoon_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="red_serving_spoon" file="red_serving_spoon.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="red_serving_spoon">
+      <freejoint/>
+      <geom type="mesh" mesh="red_serving_spoon" material="red_serving_spoon_mat" mass="0.150000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

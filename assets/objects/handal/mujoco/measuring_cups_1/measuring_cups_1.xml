@@ -1,0 +1,18 @@
+<mujoco model="measuring_cups_1">
+  <!-- These measuring cups are made of flexible orange plastic and feature a handle for easy pouring. They are designed in a smooth, rounded shape, with a slight spout for accurate measurement. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="measuring_cups_1_tex" type="2d" file="obj_000019.png"/>
+    <material name="measuring_cups_1_mat" texture="measuring_cups_1_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="measuring_cups_1" file="measuring_cups_1.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="measuring_cups_1">
+      <freejoint/>
+      <geom type="mesh" mesh="measuring_cups_1" material="measuring_cups_1_mat" mass="0.500000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

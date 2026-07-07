@@ -1,0 +1,18 @@
+<mujoco model="pink_spaghetti_spoon">
+  <!-- These salad tongs feature a pair of curved, claw-like ends for easy gripping. The handles are a warm brown color, contrasting with the pinkish tone of the gripping part. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="pink_spaghetti_spoon_tex" type="2d" file="obj_000013.png"/>
+    <material name="pink_spaghetti_spoon_mat" texture="pink_spaghetti_spoon_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="pink_spaghetti_spoon" file="pink_spaghetti_spoon.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="pink_spaghetti_spoon">
+      <freejoint/>
+      <geom type="mesh" mesh="pink_spaghetti_spoon" material="pink_spaghetti_spoon_mat" mass="0.300000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

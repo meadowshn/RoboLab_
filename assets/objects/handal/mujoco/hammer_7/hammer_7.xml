@@ -1,0 +1,18 @@
+<mujoco model="hammer_7">
+  <!-- The hammer features a metal head with a smooth, flat striking surface and a claw for pulling nails. Its handle is bright red, ergonomically designed for a comfortable grip. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="hammer_7_tex" type="2d" file="obj_000005.png"/>
+    <material name="hammer_7_mat" texture="hammer_7_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="hammer_7" file="hammer_7.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="hammer_7">
+      <freejoint/>
+      <geom type="mesh" mesh="hammer_7" material="hammer_7_mat" mass="0.500000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

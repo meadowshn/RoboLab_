@@ -1,0 +1,18 @@
+<mujoco model="hammer_2">
+  <!-- The hammer features a metallic head with a smooth face and a curved claw, designed for driving nails and pulling them out. The handle is made of wood, displaying a natural finish with a light brown color. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="hammer_2_tex" type="2d" file="obj_000001.png"/>
+    <material name="hammer_2_mat" texture="hammer_2_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="hammer_2" file="hammer_2.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="hammer_2">
+      <freejoint/>
+      <geom type="mesh" mesh="hammer_2" material="hammer_2_mat" mass="0.500000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

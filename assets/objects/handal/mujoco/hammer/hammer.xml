@@ -1,0 +1,18 @@
+<mujoco model="hammer">
+  <!-- The hammer features a metallic head designed for striking, attached to a long wooden handle. The handle has a smooth finish and may bear some branding near the bottom. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="hammer_tex" type="2d" file="obj_000008.png"/>
+    <material name="hammer_mat" texture="hammer_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="hammer" file="hammer.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="hammer">
+      <freejoint/>
+      <geom type="mesh" mesh="hammer" material="hammer_mat" mass="0.500000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

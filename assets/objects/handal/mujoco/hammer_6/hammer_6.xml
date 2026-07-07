@@ -1,0 +1,18 @@
+<mujoco model="hammer_6">
+  <!-- This hammer features a smooth, metallic head with a round end and a claw for nail removal. The handle is made of rubber with a blue color, providing a comfortable grip. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="hammer_6_tex" type="2d" file="obj_000007.png"/>
+    <material name="hammer_6_mat" texture="hammer_6_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="hammer_6" file="hammer_6.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="hammer_6">
+      <freejoint/>
+      <geom type="mesh" mesh="hammer_6" material="hammer_6_mat" mass="0.500000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

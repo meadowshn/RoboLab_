@@ -1,0 +1,18 @@
+<mujoco model="hammer_4">
+  <!-- This hammer features a metallic head with a smooth and shiny surface, positioned at both ends for versatility. The handle is made of a dark material with a textured blue grip for comfort and control. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="hammer_4_tex" type="2d" file="obj_000002.png"/>
+    <material name="hammer_4_mat" texture="hammer_4_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="hammer_4" file="hammer_4.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="hammer_4">
+      <freejoint/>
+      <geom type="mesh" mesh="hammer_4" material="hammer_4_mat" mass="0.500000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

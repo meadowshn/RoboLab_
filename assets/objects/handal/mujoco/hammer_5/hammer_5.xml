@@ -1,0 +1,18 @@
+<mujoco model="hammer_5">
+  <!-- This hammer features a metallic head with a smooth striking surface and a claw on one end. The handle is made of durable black material with an orange rubber grip for comfort. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="hammer_5_tex" type="2d" file="obj_000003.png"/>
+    <material name="hammer_5_mat" texture="hammer_5_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="hammer_5" file="hammer_5.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="hammer_5">
+      <freejoint/>
+      <geom type="mesh" mesh="hammer_5" material="hammer_5_mat" mass="0.900000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,18 @@
+<mujoco model="spoon">
+  <!-- This object consists of four spoons, each with a long handle and a shallow bowl. They are a muted gray color, with a smooth surface and a small hole in the handle for hanging. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="spoon_tex" type="2d" file="obj_000015.png"/>
+    <material name="spoon_mat" texture="spoon_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="spoon" file="spoon.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="spoon">
+      <freejoint/>
+      <geom type="mesh" mesh="spoon" material="spoon_mat" mass="0.050000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,18 @@
+<mujoco model="measuring_spoon">
+  <!-- These measuring spoons are bright yellow and have a smooth, glossy finish. They feature a rounded end for scooping, with a long handle that includes a hole for easy storage. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="measuring_spoon_tex" type="2d" file="obj_000017.png"/>
+    <material name="measuring_spoon_mat" texture="measuring_spoon_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="measuring_spoon" file="measuring_spoon.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="measuring_spoon">
+      <freejoint/>
+      <geom type="mesh" mesh="measuring_spoon" material="measuring_spoon_mat" mass="0.100000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,18 @@
+<mujoco model="spoon_1">
+  <!-- This object consists of four teal kitchen spoons with smooth, rounded bowls and elongated handles. Each spoon has a small hole at the end of the handle for easy hanging or storage. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="spoon_1_tex" type="2d" file="obj_000016.png"/>
+    <material name="spoon_1_mat" texture="spoon_1_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="spoon_1" file="spoon_1.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="spoon_1">
+      <freejoint/>
+      <geom type="mesh" mesh="spoon_1" material="spoon_1_mat" mass="0.100000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

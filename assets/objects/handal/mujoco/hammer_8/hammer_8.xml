@@ -1,0 +1,18 @@
+<mujoco model="hammer_8">
+  <!-- This hammer features a metallic head and a black rubberized handle for a comfortable grip. The head is designed with a smooth striking surface on one side and a claw for nail removal on the other. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="hammer_8_tex" type="2d" file="obj_000004.png"/>
+    <material name="hammer_8_mat" texture="hammer_8_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="hammer_8" file="hammer_8.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="hammer_8">
+      <freejoint/>
+      <geom type="mesh" mesh="hammer_8" material="hammer_8_mat" mass="0.500000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

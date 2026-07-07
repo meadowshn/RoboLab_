@@ -1,0 +1,18 @@
+<mujoco model="hammer_1">
+  <!-- This hammer features a metallic head with a smooth striking surface and a claw for nail removal. The handle is black with a textured grip, providing comfort during use. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="hammer_1_tex" type="2d" file="obj_000009.png"/>
+    <material name="hammer_1_mat" texture="hammer_1_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="hammer_1" file="hammer_1.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="hammer_1">
+      <freejoint/>
+      <geom type="mesh" mesh="hammer_1" material="hammer_1_mat" mass="0.500000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,18 @@
+<mujoco model="ladle">
+  <!-- The ladle features a broad, rounded scoop designed for serving liquids. It has a green plastic head and a wooden handle, giving it a modern yet rustic appearance. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="ladle_tex" type="2d" file="obj_000012.png"/>
+    <material name="ladle_mat" texture="ladle_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="ladle" file="ladle.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="ladle">
+      <freejoint/>
+      <geom type="mesh" mesh="ladle" material="ladle_mat" mass="0.150000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

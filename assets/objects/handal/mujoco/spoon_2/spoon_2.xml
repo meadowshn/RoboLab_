@@ -1,0 +1,18 @@
+<mujoco model="spoon_2">
+  <!-- This object consists of two pairs of curved spoons with long handles. They feature a vibrant orange color and have a smooth, glossy finish. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="spoon_2_tex" type="2d" file="obj_000014.png"/>
+    <material name="spoon_2_mat" texture="spoon_2_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="spoon_2" file="spoon_2.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="spoon_2">
+      <freejoint/>
+      <geom type="mesh" mesh="spoon_2" material="spoon_2_mat" mass="0.100000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,18 @@
+<mujoco model="measuring_cups">
+  <!-- These measuring cups are made of a soft green plastic. They feature a simple, rounded design with comfortable handles for easy pouring. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="measuring_cups_tex" type="2d" file="obj_000018.png"/>
+    <material name="measuring_cups_mat" texture="measuring_cups_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="measuring_cups" file="measuring_cups.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="measuring_cups">
+      <freejoint/>
+      <geom type="mesh" mesh="measuring_cups" material="measuring_cups_mat" mass="0.200000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

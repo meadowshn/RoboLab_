@@ -1,0 +1,18 @@
+<mujoco model="hammer_3">
+  <!-- This hammer features a gray metal head with a smooth face and a claw for pulling nails. The handle is ergonomic, predominantly black with red accents, providing a comfortable grip. -->
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <asset>
+    <texture name="hammer_3_tex" type="2d" file="obj_000006.png"/>
+    <material name="hammer_3_mat" texture="hammer_3_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="hammer_3" file="hammer_3.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="hammer_3">
+      <freejoint/>
+      <geom type="mesh" mesh="hammer_3" material="hammer_3_mat" mass="0.900000"
+            friction="2.000 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>
