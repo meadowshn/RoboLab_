@@ -1,0 +1,16 @@
+<mujoco model="tomato_sauce">
+  <compiler angle="radian" meshdir="." texturedir="."/>
+  <asset>
+    <texture name="tomato_sauce_tex" type="2d" file="texture_map.png"/>
+    <material name="tomato_sauce_mat" texture="tomato_sauce_tex" specular="0.2" shininess="0.3"/>
+    <mesh name="tomato_sauce_vis" file="tomato_sauce_vis.obj"/>
+    <mesh name="tomato_sauce_col" file="tomato_sauce_col.obj"/>
+  </asset>
+  <worldbody>
+    <body name="tomato_sauce" pos="0 0 0.2">
+      <freejoint/>
+      <geom name="tomato_sauce_visual" type="mesh" mesh="tomato_sauce_vis" material="tomato_sauce_mat" contype="0" conaffinity="0" group="1" mass="0"/>
+      <geom name="tomato_sauce_collision" type="mesh" mesh="tomato_sauce_col" group="0" mass="0.30000001192092896" friction="5.0 0.005 0.0001" solref="0.001 1" solimp="0.998 0.998 0.001"/>
+    </body>
+  </worldbody>
+</mujoco>

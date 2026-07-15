@@ -1,0 +1,16 @@
+<mujoco model="butter">
+  <compiler angle="radian" meshdir="." texturedir="."/>
+  <asset>
+    <texture name="butter_tex" type="2d" file="texture_map.png"/>
+    <material name="butter_mat" texture="butter_tex" specular="0.2" shininess="0.3"/>
+    <mesh name="butter_vis" file="butter_vis.obj"/>
+    <mesh name="butter_col" file="butter_col.obj"/>
+  </asset>
+  <worldbody>
+    <body name="butter" pos="0 0 0.2">
+      <freejoint/>
+      <geom name="butter_visual" type="mesh" mesh="butter_vis" material="butter_mat" contype="0" conaffinity="0" group="1" mass="0"/>
+      <geom name="butter_collision" type="mesh" mesh="butter_col" group="0" mass="0.30000001192092896" friction="5.0 0.005 0.0001" solref="0.001 1" solimp="0.998 0.998 0.001"/>
+    </body>
+  </worldbody>
+</mujoco>

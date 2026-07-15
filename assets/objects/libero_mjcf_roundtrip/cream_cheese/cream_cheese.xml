@@ -1,0 +1,16 @@
+<mujoco model="cream_cheese">
+  <compiler angle="radian" meshdir="." texturedir="."/>
+  <asset>
+    <texture name="cream_cheese_tex" type="2d" file="texture_map.png"/>
+    <material name="cream_cheese_mat" texture="cream_cheese_tex" specular="0.2" shininess="0.3"/>
+    <mesh name="cream_cheese_vis" file="cream_cheese_vis.obj"/>
+    <mesh name="cream_cheese_col" file="cream_cheese_col.obj"/>
+  </asset>
+  <worldbody>
+    <body name="cream_cheese" pos="0 0 0.2">
+      <freejoint/>
+      <geom name="cream_cheese_visual" type="mesh" mesh="cream_cheese_vis" material="cream_cheese_mat" contype="0" conaffinity="0" group="1" mass="0"/>
+      <geom name="cream_cheese_collision" type="mesh" mesh="cream_cheese_col" group="0" mass="0.22699999809265137" friction="5.0 0.005 0.0001" solref="0.001 1" solimp="0.998 0.998 0.001"/>
+    </body>
+  </worldbody>
+</mujoco>

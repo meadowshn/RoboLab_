@@ -1,0 +1,16 @@
+<mujoco model="orange_juice">
+  <compiler angle="radian" meshdir="." texturedir="."/>
+  <asset>
+    <texture name="orange_juice_tex" type="2d" file="texture_map.png"/>
+    <material name="orange_juice_mat" texture="orange_juice_tex" specular="0.2" shininess="0.3"/>
+    <mesh name="orange_juice_vis" file="orange_juice_vis.obj"/>
+    <mesh name="orange_juice_col" file="orange_juice_col.obj"/>
+  </asset>
+  <worldbody>
+    <body name="orange_juice" pos="0 0 0.2">
+      <freejoint/>
+      <geom name="orange_juice_visual" type="mesh" mesh="orange_juice_vis" material="orange_juice_mat" contype="0" conaffinity="0" group="1" mass="0"/>
+      <geom name="orange_juice_collision" type="mesh" mesh="orange_juice_col" group="0" mass="0.30000001192092896" friction="5.0 0.005 0.0001" solref="0.001 1" solimp="0.998 0.998 0.001"/>
+    </body>
+  </worldbody>
+</mujoco>

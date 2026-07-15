@@ -1,0 +1,16 @@
+<mujoco model="milk">
+  <compiler angle="radian" meshdir="." texturedir="."/>
+  <asset>
+    <texture name="milk_tex" type="2d" file="texture_map.png"/>
+    <material name="milk_mat" texture="milk_tex" specular="0.2" shininess="0.3"/>
+    <mesh name="milk_vis" file="milk_vis.obj"/>
+    <mesh name="milk_col" file="milk_col.obj"/>
+  </asset>
+  <worldbody>
+    <body name="milk" pos="0 0 0.2">
+      <freejoint/>
+      <geom name="milk_visual" type="mesh" mesh="milk_vis" material="milk_mat" contype="0" conaffinity="0" group="1" mass="0"/>
+      <geom name="milk_collision" type="mesh" mesh="milk_col" group="0" mass="0.30000001192092896" friction="5.0 0.005 0.0001" solref="0.001 1" solimp="0.998 0.998 0.001"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,261 @@
+[
+  {
+    "name": "alphabet_soup",
+    "usd": {
+      "mass": 0.30000001192092896,
+      "static_friction": 5.0,
+      "dynamic_friction": 5.0,
+      "restitution": 0.10000000149011612,
+      "ccd": true,
+      "metadata": {
+        "class": "food",
+        "dataset": "libero",
+        "description": "A can of alphabet soup with a blue and yellow label.",
+        "name": "Alphabet Soup"
+      },
+      "collision_schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ]
+    },
+    "mjcf": {
+      "vis_verts": 6932,
+      "vis_faces": 13859,
+      "uv": true,
+      "col_verts": 168,
+      "col_faces": 252,
+      "mass": 0.30000001192092896,
+      "friction": "5.0 0.005 0.0001",
+      "texture": "texture_map.png"
+    },
+    "loss": [
+      "restitution 0.10000000149011612 -> approximated by solref/solimp (different contact model)",
+      "OmniPBR material (roughness/metallic/specular) -> diffuse texture only",
+      "USD metadata ['class', 'dataset', 'description', 'name'] -> no MJCF equivalent (dropped)",
+      "physxRigidBody:enableCCD flag -> no MJCF equivalent"
+    ]
+  },
+  {
+    "name": "basket",
+    "usd": {
+      "mass": 0.30000001192092896,
+      "static_friction": 5.0,
+      "dynamic_friction": 5.0,
+      "restitution": 0.10000000149011612,
+      "ccd": true,
+      "metadata": {
+        "class": "container",
+        "dataset": "libero",
+        "description": "An open-top wicker-style basket used in LIBERO pick-and-place tasks.",
+        "name": "Basket"
+      },
+      "collision_schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ]
+    },
+    "mjcf": {
+      "vis_verts": 33143,
+      "vis_faces": 66390,
+      "uv": true,
+      "col_verts": 40,
+      "col_faces": 60,
+      "mass": 0.30000001192092896,
+      "friction": "5.0 0.005 0.0001",
+      "texture": "texture.png"
+    },
+    "loss": [
+      "restitution 0.10000000149011612 -> approximated by solref/solimp (different contact model)",
+      "OmniPBR material (roughness/metallic/specular) -> diffuse texture only",
+      "USD metadata ['class', 'dataset', 'description', 'name'] -> no MJCF equivalent (dropped)",
+      "physxRigidBody:enableCCD flag -> no MJCF equivalent"
+    ]
+  },
+  {
+    "name": "butter",
+    "usd": {
+      "mass": 0.30000001192092896,
+      "static_friction": 5.0,
+      "dynamic_friction": 5.0,
+      "restitution": 0.10000000149011612,
+      "ccd": true,
+      "metadata": {
+        "class": "food",
+        "dataset": "libero",
+        "description": "A stick/box of butter.",
+        "name": "Butter"
+      },
+      "collision_schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ]
+    },
+    "mjcf": {
+      "vis_verts": 7200,
+      "vis_faces": 14395,
+      "uv": true,
+      "col_verts": 8,
+      "col_faces": 12,
+      "mass": 0.30000001192092896,
+      "friction": "5.0 0.005 0.0001",
+      "texture": "texture_map.png"
+    },
+    "loss": [
+      "restitution 0.10000000149011612 -> approximated by solref/solimp (different contact model)",
+      "OmniPBR material (roughness/metallic/specular) -> diffuse texture only",
+      "USD metadata ['class', 'dataset', 'description', 'name'] -> no MJCF equivalent (dropped)",
+      "physxRigidBody:enableCCD flag -> no MJCF equivalent"
+    ]
+  },
+  {
+    "name": "cream_cheese",
+    "usd": {
+      "mass": 0.22699999809265137,
+      "static_friction": 5.0,
+      "dynamic_friction": 5.0,
+      "restitution": 0.10000000149011612,
+      "ccd": true,
+      "metadata": {
+        "class": "food",
+        "dataset": "libero",
+        "description": "Cream cheese block from LIBERO benchmark (stable_hope_objects), 8oz package.",
+        "name": "Cream Cheese"
+      },
+      "collision_schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ]
+    },
+    "mjcf": {
+      "vis_verts": 8121,
+      "vis_faces": 16237,
+      "uv": true,
+      "col_verts": 8,
+      "col_faces": 12,
+      "mass": 0.22699999809265137,
+      "friction": "5.0 0.005 0.0001",
+      "texture": "texture_map.png"
+    },
+    "loss": [
+      "restitution 0.10000000149011612 -> approximated by solref/solimp (different contact model)",
+      "OmniPBR material (roughness/metallic/specular) -> diffuse texture only",
+      "USD metadata ['class', 'dataset', 'description', 'name'] -> no MJCF equivalent (dropped)",
+      "physxRigidBody:enableCCD flag -> no MJCF equivalent"
+    ]
+  },
+  {
+    "name": "milk",
+    "usd": {
+      "mass": 0.30000001192092896,
+      "static_friction": 5.0,
+      "dynamic_friction": 5.0,
+      "restitution": 0.10000000149011612,
+      "ccd": true,
+      "metadata": {
+        "class": "food",
+        "dataset": "libero",
+        "description": "A carton of milk.",
+        "name": "Milk"
+      },
+      "collision_schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ]
+    },
+    "mjcf": {
+      "vis_verts": 7309,
+      "vis_faces": 14614,
+      "uv": true,
+      "col_verts": 32,
+      "col_faces": 48,
+      "mass": 0.30000001192092896,
+      "friction": "5.0 0.005 0.0001",
+      "texture": "texture_map.png"
+    },
+    "loss": [
+      "restitution 0.10000000149011612 -> approximated by solref/solimp (different contact model)",
+      "OmniPBR material (roughness/metallic/specular) -> diffuse texture only",
+      "USD metadata ['class', 'dataset', 'description', 'name'] -> no MJCF equivalent (dropped)",
+      "physxRigidBody:enableCCD flag -> no MJCF equivalent"
+    ]
+  },
+  {
+    "name": "orange_juice",
+    "usd": {
+      "mass": 0.30000001192092896,
+      "static_friction": 5.0,
+      "dynamic_friction": 5.0,
+      "restitution": 0.10000000149011612,
+      "ccd": true,
+      "metadata": {
+        "class": "food",
+        "dataset": "libero",
+        "description": "A carton of orange juice.",
+        "name": "Orange Juice"
+      },
+      "collision_schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ]
+    },
+    "mjcf": {
+      "vis_verts": 9968,
+      "vis_faces": 19932,
+      "uv": true,
+      "col_verts": 32,
+      "col_faces": 48,
+      "mass": 0.30000001192092896,
+      "friction": "5.0 0.005 0.0001",
+      "texture": "texture_map.png"
+    },
+    "loss": [
+      "restitution 0.10000000149011612 -> approximated by solref/solimp (different contact model)",
+      "OmniPBR material (roughness/metallic/specular) -> diffuse texture only",
+      "USD metadata ['class', 'dataset', 'description', 'name'] -> no MJCF equivalent (dropped)",
+      "physxRigidBody:enableCCD flag -> no MJCF equivalent"
+    ]
+  },
+  {
+    "name": "tomato_sauce",
+    "usd": {
+      "mass": 0.30000001192092896,
+      "static_friction": 5.0,
+      "dynamic_friction": 5.0,
+      "restitution": 0.10000000149011612,
+      "ccd": true,
+      "metadata": {
+        "class": "food",
+        "dataset": "libero",
+        "description": "A can of tomato sauce with a red label.",
+        "name": "Tomato Sauce"
+      },
+      "collision_schemas": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI",
+        "MaterialBindingAPI"
+      ]
+    },
+    "mjcf": {
+      "vis_verts": 14296,
+      "vis_faces": 28588,
+      "uv": true,
+      "col_verts": 192,
+      "col_faces": 288,
+      "mass": 0.30000001192092896,
+      "friction": "5.0 0.005 0.0001",
+      "texture": "texture_map.png"
+    },
+    "loss": [
+      "restitution 0.10000000149011612 -> approximated by solref/solimp (different contact model)",
+      "OmniPBR material (roughness/metallic/specular) -> diffuse texture only",
+      "USD metadata ['class', 'dataset', 'description', 'name'] -> no MJCF equivalent (dropped)",
+      "physxRigidBody:enableCCD flag -> no MJCF equivalent"
+    ]
+  }
+]
