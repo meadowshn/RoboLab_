@@ -41,6 +41,19 @@ import json
 import sys
 import traceback
 
+# Suppress Warp CUDA init on IOMMU-enabled hosts where cuDeviceGetUuid is unsupported.
+# The RTX renderer also crashes on such hosts (librtx.scenedb.plugin aborts in
+# carbOnPluginStartup under DMA-FQ IOMMU).  We therefore skip the rendering kit
+# entirely (enable_cameras=False) and register environments without camera sensors
+# (cameras=[]) so no render products are created.  Physics simulation, task-success
+# checking, and all proprioception observations still work.
+#
+# Root fix (requires sudo): add  iommu=pt  to GRUB_CMDLINE_LINUX_DEFAULT in
+# /etc/default/grub, run  sudo update-grub  and reboot.  That switch changes the
+# IOMMU from DMA-FQ (fault-queue) to passthrough mode, which is compatible with
+# the NVIDIA driver's PCIe peer-to-peer DMA.
+os.environ.setdefault("WARP_DISABLE_CUDA", "1")
+
 from isaaclab.app import AppLauncher
 
 # add argparse arguments
@@ -56,8 +69,9 @@ parser.add_argument("--num-steps", type=int, default=50, help="Number of steps t
 
 # parse the arguments
 args_cli, _= parser.parse_known_args()
-args_cli.enable_cameras = True
-args_cli.save_videos = True
+# Do NOT set enable_cameras=True: on IOMMU-enabled hosts the RTX renderer (loaded
+# by the headless-rendering kit) crashes in librtx.scenedb.plugin.  Physics-only
+# validation does not need camera rendering.
 app_launcher = AppLauncher(args_cli)
 simulation_app = app_launcher.app
 
@@ -71,8 +85,9 @@ from robolab.core.logging.results import dump_results_to_file, get_all_env_event
 from robolab.core.logging.results import init_experiment, update_experiment_results # noqa
 import robolab.constants # noqa
 
-# Run automatic factory generation before main
-auto_register_droid_envs()
+# cameras=[] registers environments without any camera sensors so no RTX render
+# products are created (avoids crashes on IOMMU-enabled hosts).
+auto_register_droid_envs(cameras=[])
 
 robolab.constants.VERBOSE = True
 robolab.constants.DEBUG = False

@@ -51,6 +51,7 @@ def auto_register_droid_envs(task_dirs=DEFAULT_TASK_SUBFOLDERS, lighting_intensi
     from robolab.registrations.droid.camera_presets import WRIST_LEFT
     from robolab.robots.droid import (
         DroidCfg,
+        DroidCfgNoCameras,
         DroidJointPositionActionCfg,
         ProprioceptionObservationCfg,
         WristCameraCfg,
@@ -60,21 +61,34 @@ def auto_register_droid_envs(task_dirs=DEFAULT_TASK_SUBFOLDERS, lighting_intensi
     from robolab.variations.camera import EgocentricMirroredCameraCfg
     from robolab.variations.lighting import SphereLightCfg
 
+    # cameras=[] means "no cameras at all" (physics-only / no-RTX mode).
+    # cameras=None means "use the default WRIST_LEFT preset".
+    no_cameras = cameras is not None and len(cameras) == 0
+
     if cameras is None:
         cameras = WRIST_LEFT
 
-    ImageObsCfg = generate_image_obs_from_cameras(cameras)
-    ViewportCameraCfg = generate_image_obs_from_cameras([EgocentricMirroredCameraCfg])
-
-    ObservationCfg = generate_obs_cfg({
-        "image_obs": ImageObsCfg(),
-        "proprio_obs": ProprioceptionObservationCfg(),
-        "viewport_cam": ViewportCameraCfg()})
-
-    # WristCameraCfg is robot-mounted (wrist_cam is already attached via DroidCfg).
-    # Including it as a scene mixin puts wrist_cam before robot in dataclass field
-    # order, causing the camera to spawn before its parent prim exists.
-    scene_cameras = [c for c in cameras if c is not WristCameraCfg]
+    if no_cameras:
+        ImageObsCfg = generate_image_obs_from_cameras([])
+        ViewportCameraCfg = generate_image_obs_from_cameras([])
+        ObservationCfg = generate_obs_cfg({
+            "image_obs": ImageObsCfg(),
+            "proprio_obs": ProprioceptionObservationCfg(),
+        })
+        scene_cameras = []
+        active_robot_cfg = DroidCfgNoCameras
+    else:
+        ImageObsCfg = generate_image_obs_from_cameras(cameras)
+        ViewportCameraCfg = generate_image_obs_from_cameras([EgocentricMirroredCameraCfg])
+        ObservationCfg = generate_obs_cfg({
+            "image_obs": ImageObsCfg(),
+            "proprio_obs": ProprioceptionObservationCfg(),
+            "viewport_cam": ViewportCameraCfg()})
+        # WristCameraCfg is robot-mounted (wrist_cam is already attached via DroidCfg).
+        # Including it as a scene mixin puts wrist_cam before robot in dataclass field
+        # order, causing the camera to spawn before its parent prim exists.
+        scene_cameras = [c for c in cameras if c is not WristCameraCfg]
+        active_robot_cfg = DroidCfg
 
     if randomize_background:
         from robolab.variations.backgrounds import find_background_files, generate_background_config
@@ -96,6 +110,8 @@ def auto_register_droid_envs(task_dirs=DEFAULT_TASK_SUBFOLDERS, lighting_intensi
     else:
         background_cfg = HomeOfficeBackgroundCfg
 
+    camera_cfg_list = [] if no_cameras else [*scene_cameras, EgocentricMirroredCameraCfg]
+
     auto_discover_and_create_cfgs(
         task_dir=TASK_DIR,
         task_subdirs=task_dirs,
@@ -105,8 +121,8 @@ def auto_register_droid_envs(task_dirs=DEFAULT_TASK_SUBFOLDERS, lighting_intensi
         env_postfix="",
         observations_cfg=ObservationCfg(),
         actions_cfg=DroidJointPositionActionCfg(),
-        robot_cfg=DroidCfg,
-        camera_cfg=[*scene_cameras, EgocentricMirroredCameraCfg],
+        robot_cfg=active_robot_cfg,
+        camera_cfg=camera_cfg_list,
         lighting_cfg=SphereLightCfg,
         background_cfg=background_cfg,
         contact_gripper=contact_gripper,
