@@ -42,12 +42,22 @@ def _geom_corners_local(model, gid):
     # MuJoCo geom sizes: box -> (hx,hy,hz); cylinder/capsule -> (r, halflen, _)
     import mujoco
 
+    center = np.zeros(3)  # box offset within the geom's own frame
+
     if gtype == mujoco.mjtGeom.mjGEOM_BOX:
         half = size[:3]
     elif gtype in (mujoco.mjtGeom.mjGEOM_CYLINDER, mujoco.mjtGeom.mjGEOM_CAPSULE):
         half = np.array([size[0], size[0], size[1]])
     elif gtype == mujoco.mjtGeom.mjGEOM_SPHERE:
         half = np.array([size[0], size[0], size[0]])
+    elif gtype == mujoco.mjtGeom.mjGEOM_MESH:
+        # geom_size is not meaningful for meshes; the compiler stores the real
+        # extents in geom_aabb as (center, half-extents). Without this branch a
+        # mesh fell through to the isotropic default below and collapsed to a
+        # cube of size[0] -- e.g. the YCB drill became a 5.8cm cube, erasing the
+        # long axis the grasp keys off.
+        aabb = model.geom_aabb[gid]
+        center, half = aabb[:3].copy(), aabb[3:].copy()
     else:
         half = np.array([size[0], size[0], size[0]])
 
@@ -55,17 +65,21 @@ def _geom_corners_local(model, gid):
     gquat = model.geom_quat[gid].copy()  # wxyz
     Rg = T.quat2mat(T.convert_quat(gquat, to="xyzw"))
     signs = np.array([[sx, sy, sz] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)])
-    return (gpos[None, :] + (signs * half) @ Rg.T)
+    return (gpos[None, :] + (center[None, :] + signs * half) @ Rg.T)
 
 
-def compute_obb(env):
-    """Oriented bounding box of the hammer, from simulator geometry.
+def compute_obb(env, body_id=None):
+    """Oriented bounding box of a body, from simulator geometry.
+
+    Args:
+        body_id: body to box. Defaults to the hammer, so the single-object
+            hammer task can call this with just the env.
 
     Returns dict with world-frame center, orthonormal axes (columns), and
     half-extents, plus the parent body pose.
     """
     sim = env.sim
-    bid = env.hammer_body_id
+    bid = env.hammer_body_id if body_id is None else body_id
     p = sim.data.body_xpos[bid].copy()
     R = sim.data.body_xmat[bid].reshape(3, 3).copy()  # body->world
 
@@ -80,20 +94,24 @@ def compute_obb(env):
             "center_local": center_local, "body_pos": p}
 
 
-def grasp_from_obb(env, handle_frac=0.5):
-    """Grasp point + handle yaw from the hammer OBB.
+def grasp_from_obb(env, handle_frac=0.5, body_id=None):
+    """Grasp point + handle yaw from a body's OBB.
 
     Grasp point: OBB centroid shifted along the long axis toward the *light* end
     (the free handle, opposite the heavy head identified via the body COM).
     handle_yaw: world-frame yaw (rad) of the handle's long axis in the table plane.
+
+    Args:
+        body_id: body to grasp. Defaults to the hammer.
     """
-    obb = compute_obb(env)
+    bid = env.hammer_body_id if body_id is None else body_id
+    obb = compute_obb(env, body_id=bid)
     R, half = obb["R"], obb["half"]
     long_idx = int(np.argmax(half))
     long_axis = R[:, long_idx]
 
     # Which end is the head? The COM sits toward the (heavy) head.
-    com_world = env.sim.data.xipos[env.hammer_body_id].copy()
+    com_world = env.sim.data.xipos[bid].copy()
     com_local = R.T @ (com_world - obb["body_pos"])
     head_sign = np.sign(com_local[long_idx] - obb["center_local"][long_idx]) or 1.0
     handle_sign = -head_sign
