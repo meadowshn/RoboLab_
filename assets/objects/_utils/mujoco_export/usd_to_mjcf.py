@@ -140,7 +140,56 @@ def write_mjcf(path, obj):
         f.write(xml)
 
 
-def convert_one(usd_path, dst_root):
+def write_mjcf_robosuite(path, obj):
+    """MJCF in the layout robosuite's ``MujocoXMLObject`` requires:
+
+    * the collision geom inside a nested ``<body name="object">``,
+    * ``bottom_site`` / ``top_site`` / ``horizontal_radius_site`` on the outer
+      body (robosuite reads placement extents from these),
+    * no freejoint (robosuite adds one itself), and
+    * asset paths relative to the xml's folder -- robosuite rewrites ``file=``
+      to an absolute path off that folder and ignores ``<compiler meshdir=...>``,
+      so the directory has to be part of ``file`` itself.
+
+    The geom is shifted by -AABB-center so the body origin sits at the object's
+    center, which keeps the free-joint pose and the OBB grasp well behaved.
+    """
+    name = obj["name"]
+    tex_name = os.path.basename(obj["texture_path"])
+    pts = obj["points"]
+    center = (pts.min(axis=0) + pts.max(axis=0)) / 2.0
+    local = pts - center
+    lo_z, hi_z = float(local[:, 2].min()), float(local[:, 2].max())
+    radius = float(np.linalg.norm(local[:, :2], axis=1).max())
+
+    xml = f"""<mujoco model="{name}">
+  <!-- {obj["description"]} -->
+  <asset>
+    <texture name="{name}_tex" type="2d" file="textures/{tex_name}"/>
+    <material name="{name}_mat" texture="{name}_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="{name}_mesh" file="meshes/{name}.obj"/>
+  </asset>
+
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom pos="{-center[0]:.6f} {-center[1]:.6f} {-center[2]:.6f}" type="mesh" mesh="{name}_mesh"
+              material="{name}_mat" mass="{obj["mass"]:.6f}" group="0" condim="4"
+              friction="{obj["friction"]:.3f} 0.005 0.0001"
+              solimp="0.998 0.998 0.001" solref="0.001 1"/>
+      </body>
+      <site name="bottom_site" pos="0 0 {lo_z:.6f}" rgba="0 0 0 0" size="0.005"/>
+      <site name="top_site" pos="0 0 {hi_z:.6f}" rgba="0 0 0 0" size="0.005"/>
+      <site name="horizontal_radius_site" pos="{radius:.6f} 0 0" rgba="0 0 0 0" size="0.005"/>
+    </body>
+  </worldbody>
+</mujoco>
+"""
+    with open(path, "w") as f:
+        f.write(xml)
+
+
+def convert_one(usd_path, dst_root, flavor="standalone"):
     obj = load_object(usd_path)
     name = obj["name"]
     out_dir = os.path.join(dst_root, name)
@@ -149,7 +198,8 @@ def convert_one(usd_path, dst_root):
 
     write_obj(os.path.join(out_dir, "meshes", f"{name}.obj"), obj["points"], obj["indices"], obj["uvs"])
     shutil.copy(obj["texture_path"], os.path.join(out_dir, "textures", os.path.basename(obj["texture_path"])))
-    write_mjcf(os.path.join(out_dir, f"{name}.xml"), obj)
+    writer = write_mjcf_robosuite if flavor == "robosuite" else write_mjcf
+    writer(os.path.join(out_dir, f"{name}.xml"), obj)
     return out_dir
 
 
@@ -157,6 +207,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--src", required=True, help="A single object .usd file or a directory containing them.")
     p.add_argument("--dst", required=True, help="Output directory for converted MJCF assets.")
+    p.add_argument(
+        "--flavor",
+        choices=["standalone", "robosuite"],
+        default="standalone",
+        help="standalone: one free body, loadable directly by mujoco. "
+        "robosuite: layout required by robosuite's MujocoXMLObject.",
+    )
     args = p.parse_args()
 
     if os.path.isdir(args.src):
@@ -165,7 +222,7 @@ def main():
         usd_files = [args.src]
 
     for usd_path in usd_files:
-        out_dir = convert_one(usd_path, args.dst)
+        out_dir = convert_one(usd_path, args.dst, flavor=args.flavor)
         print(f"{usd_path} -> {out_dir}")
 
 
