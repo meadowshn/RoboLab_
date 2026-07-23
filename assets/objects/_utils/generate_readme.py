@@ -120,7 +120,7 @@ def main():
     parser.add_argument(
         "--datasets",
         nargs='+',
-        default=['hope', 'handal', 'hot3d', 'ycb', 'vomp', 'fruits_veggies'],
+        default=['hope', 'handal', 'hot3d', 'ycb', 'vomp', 'fruits_veggies', 'sketchfab'],
         help="List of dataset names to include"
     )
     parser.add_argument(

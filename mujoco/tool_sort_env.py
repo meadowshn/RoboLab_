@@ -254,17 +254,26 @@ class ToolSortPickPlace(SingleArmEnv):
             mujoco_objects=self.objects,
         )
 
+    # tool -> MJCF converted from a RoboLab USD. Tools absent from this map are
+    # built procedurally by robosuite instead; ``tool_sort_usd_env`` overrides it
+    # to source all four from USD.
+    TOOL_MJCF = {
+        "drill": os.path.join(YCB_MJCF_DIR, "cordless_drill", "cordless_drill.xml"),
+        "clamp": os.path.join(YCB_MJCF_DIR, "clamp", "clamp.xml"),
+    }
+
     def _make_tool(self, tool, instance_name):
         """Build one tool. `instance_name` must be unique across the scene --
         robosuite derives every geom/joint/body name from it."""
-        if tool == "hammer":
-            return HammerObject(
-                name=instance_name, handle_length=0.20, handle_radius=0.018, handle_shape="cylinder"
-            )
-        if tool == "round_nut":
-            return RoundNutObject(name=instance_name)
-        xml_name = {"drill": "cordless_drill", "clamp": "clamp"}[tool]
-        path = os.path.join(YCB_MJCF_DIR, xml_name, f"{xml_name}.xml")
+        path = self.TOOL_MJCF.get(tool)
+        if path is None:
+            if tool == "hammer":
+                return HammerObject(
+                    name=instance_name, handle_length=0.20, handle_radius=0.018, handle_shape="cylinder"
+                )
+            if tool == "round_nut":
+                return RoundNutObject(name=instance_name)
+            raise KeyError(f"no procedural builder or MJCF registered for tool {tool!r}")
         if not os.path.exists(path):
             raise FileNotFoundError(
                 f"{path} not found -- generate it with usd_to_mjcf.py --flavor robosuite "

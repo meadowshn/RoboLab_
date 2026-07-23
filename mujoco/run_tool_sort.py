@@ -36,6 +36,7 @@ from run_hammer_pick_place import (  # noqa: E402
     top_down_grasp_quat,
 )
 from tool_sort_env import ToolSortPickPlace  # noqa: E402
+from tool_sort_usd_env import ToolSortPickPlaceUSD  # noqa: E402
 
 
 def pick_order(env, remaining):
@@ -102,6 +103,9 @@ def main():
     ap.add_argument("--video", type=str, default=None, help="write a recording (.gif/.mp4)")
     ap.add_argument("--camera", type=str, default="frontview", help="camera for --video")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--usd", action="store_true",
+                    help="all-USD tools (tool_sort_usd_env) instead of robosuite's "
+                         "procedural hammer and round nut")
     args = ap.parse_args()
 
     np.random.seed(args.seed)
@@ -109,7 +113,7 @@ def main():
     pos_scale = float(np.array(cfg.get("output_max", [0.05]))[0]) or 0.05
     rot_scale = float(np.array(cfg.get("output_max", [0, 0, 0, 0.5]))[-1]) or 0.5
 
-    env = ToolSortPickPlace(
+    env = (ToolSortPickPlaceUSD if args.usd else ToolSortPickPlace)(
         controller_configs=cfg,
         n_per_tool=args.n_per_tool,
         clutter_spread=args.clutter_spread,

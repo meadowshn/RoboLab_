@@ -1,0 +1,59 @@
+<mujoco model="round_nut">
+  <asset>
+    <mesh name="round_nut_seg_neg_x_mesh" file="meshes/round_nut_seg_neg_x.obj"/>
+    <mesh name="round_nut_seg_pos_x_mesh" file="meshes/round_nut_seg_pos_x.obj"/>
+    <mesh name="round_nut_seg_neg_y_mesh" file="meshes/round_nut_seg_neg_y.obj"/>
+    <mesh name="round_nut_seg_pos_y_mesh" file="meshes/round_nut_seg_pos_y.obj"/>
+    <mesh name="round_nut_seg_diag_a_mesh" file="meshes/round_nut_seg_diag_a.obj"/>
+    <mesh name="round_nut_seg_diag_b_mesh" file="meshes/round_nut_seg_diag_b.obj"/>
+    <mesh name="round_nut_seg_diag_c_mesh" file="meshes/round_nut_seg_diag_c.obj"/>
+    <mesh name="round_nut_seg_diag_d_mesh" file="meshes/round_nut_seg_diag_d.obj"/>
+    <mesh name="round_nut_grip_tab_mesh" file="meshes/round_nut_grip_tab.obj"/>
+  </asset>
+
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom pos="-0.015693 -0.000000 -0.000000" type="mesh" mesh="round_nut_seg_neg_x_mesh"
+              rgba="0.550 0.570 0.600 1" density="257.642" group="0" condim="4"
+              friction="1.000 0.005 0.0001"
+              solimp="0.998 0.998 0.001" solref="0.001 1"/>
+        <geom pos="-0.015693 -0.000000 -0.000000" type="mesh" mesh="round_nut_seg_pos_x_mesh"
+              rgba="0.550 0.570 0.600 1" density="257.642" group="0" condim="4"
+              friction="1.000 0.005 0.0001"
+              solimp="0.998 0.998 0.001" solref="0.001 1"/>
+        <geom pos="-0.015693 -0.000000 -0.000000" type="mesh" mesh="round_nut_seg_neg_y_mesh"
+              rgba="0.550 0.570 0.600 1" density="257.642" group="0" condim="4"
+              friction="1.000 0.005 0.0001"
+              solimp="0.998 0.998 0.001" solref="0.001 1"/>
+        <geom pos="-0.015693 -0.000000 -0.000000" type="mesh" mesh="round_nut_seg_pos_y_mesh"
+              rgba="0.550 0.570 0.600 1" density="257.642" group="0" condim="4"
+              friction="1.000 0.005 0.0001"
+              solimp="0.998 0.998 0.001" solref="0.001 1"/>
+        <geom pos="-0.015693 -0.000000 -0.000000" type="mesh" mesh="round_nut_seg_diag_a_mesh"
+              rgba="0.550 0.570 0.600 1" density="257.642" group="0" condim="4"
+              friction="1.000 0.005 0.0001"
+              solimp="0.998 0.998 0.001" solref="0.001 1"/>
+        <geom pos="-0.015693 -0.000000 -0.000000" type="mesh" mesh="round_nut_seg_diag_b_mesh"
+              rgba="0.550 0.570 0.600 1" density="257.642" group="0" condim="4"
+              friction="1.000 0.005 0.0001"
+              solimp="0.998 0.998 0.001" solref="0.001 1"/>
+        <geom pos="-0.015693 -0.000000 -0.000000" type="mesh" mesh="round_nut_seg_diag_c_mesh"
+              rgba="0.550 0.570 0.600 1" density="257.642" group="0" condim="4"
+              friction="1.000 0.005 0.0001"
+              solimp="0.998 0.998 0.001" solref="0.001 1"/>
+        <geom pos="-0.015693 -0.000000 -0.000000" type="mesh" mesh="round_nut_seg_diag_d_mesh"
+              rgba="0.550 0.570 0.600 1" density="257.642" group="0" condim="4"
+              friction="1.000 0.005 0.0001"
+              solimp="0.998 0.998 0.001" solref="0.001 1"/>
+        <geom pos="-0.015693 -0.000000 -0.000000" type="mesh" mesh="round_nut_grip_tab_mesh"
+              rgba="0.550 0.570 0.600 1" density="257.642" group="0" condim="4"
+              friction="1.000 0.005 0.0001"
+              solimp="0.998 0.998 0.001" solref="0.001 1"/>
+      </body>
+      <site name="bottom_site" pos="0 0 -0.010000" rgba="0 0 0 0" size="0.005"/>
+      <site name="top_site" pos="0 0 0.010000" rgba="0 0 0 0" size="0.005"/>
+      <site name="horizontal_radius_site" pos="0.072967 0 0" rgba="0 0 0 0" size="0.005"/>
+    </body>
+  </worldbody>
+</mujoco>

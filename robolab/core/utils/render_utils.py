@@ -18,7 +18,9 @@ def render_stage_frame(app,
                         camera_target=None,
                         focal_length=None,
                         horizontal_aperture=None,
-                        ground_position=-0.2
+                        ground_position=-0.2,
+                        camera_roll_deg=0.0,
+                        straight_down=False
                 ):
     """Render a frame from a USD stage file.
 
@@ -94,6 +96,27 @@ def render_stage_frame(app,
     camera_prim.GetAttribute("focalLength").Set(focal_length)
     camera_prim.GetAttribute("horizontalAperture").Set(horizontal_aperture)
 
+    # A perfectly straight-down camera (eye directly above target) is degenerate
+    # for set_camera_view: the look direction is parallel to its default up, so
+    # the resulting orientation is garbage and the scene renders off-frame.
+    # set_camera_view already placed the camera at ``camera_position``; only its
+    # orientation is bad, so override the existing rotation op to identity (a
+    # camera with no rotation looks straight down world -Z). We set the existing
+    # op rather than Clear+Add, which raises "xformOp already exists".
+    if straight_down and camera_position is not None:
+        from pxr import Gf, UsdGeom
+
+        for op in UsdGeom.Xformable(camera_prim).GetOrderedXformOps():
+            name = op.GetOpName()
+            if name == "xformOp:translate":
+                op.Set(Gf.Vec3d(float(camera_position[0]),
+                                float(camera_position[1]),
+                                float(camera_position[2])))
+            elif name == "xformOp:rotateXYZ":
+                op.Set(Gf.Vec3f(0.0, 0.0, 0.0))
+            elif name == "xformOp:orient":
+                op.Set(Gf.Quatf(1.0, 0.0, 0.0, 0.0))
+
     if add_lighting:
         light = prim_utils.create_prim(
             "/World/distant_light",
@@ -144,6 +167,13 @@ def render_stage_frame(app,
 
             # Convert numpy array to PIL Image and save
             pil_image = Image.fromarray(rgb_image.astype(np.uint8))
+            # Turn the framed render by camera_roll_deg (e.g. -90 = 90 deg
+            # clockwise for the overhead view, to match the MuJoCo birdseye
+            # orientation). Done on the image so the camera framing is untouched.
+            if camera_roll_deg:
+                # PIL rotate() is counter-clockwise, so a negative angle turns
+                # the image clockwise: camera_roll_deg=-90 => 90 deg clockwise.
+                pil_image = pil_image.rotate(camera_roll_deg, expand=True)
             pil_image.save(output_path)
             print(f"Image saved to: {output_path}")
             world.stop()

@@ -37,9 +37,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from robosuite.controllers import load_controller_config  # noqa: E402
 
 from tool_sort_env import ToolSortPickPlace  # noqa: E402
+from tool_sort_usd_env import ToolSortPickPlaceUSD  # noqa: E402
 
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_OUT = os.path.join(_REPO, "tool_sort_setup.png")
+USD_DEFAULT_OUT = os.path.join(_REPO, "tool_sort_setup_usd.png")
 
 # name -> (lookat, distance, azimuth, elevation, width, height, rotate_cw_90)
 VIEWS = {
@@ -52,7 +54,7 @@ VIEWS = {
 }
 
 
-def render(view, out_path, seed=None):
+def render(view, out_path, seed=None, usd=False):
     lookat, distance, azimuth, elevation, width, height, rotate = VIEWS[view]
 
     # Seed before constructing: robosuite samples a placement inside __init__ as
@@ -60,7 +62,7 @@ def render(view, out_path, seed=None):
     if seed is not None:
         np.random.seed(seed)
 
-    env = ToolSortPickPlace(
+    env = (ToolSortPickPlaceUSD if usd else ToolSortPickPlace)(
         robots="Panda",
         controller_configs=load_controller_config(default_controller="OSC_POSE"),
         has_renderer=False,
@@ -97,10 +99,14 @@ def main():
     p.add_argument("--view", choices=sorted(VIEWS), default="birdseye")
     p.add_argument("--out", default=None, help=f"Output PNG (default: {DEFAULT_OUT} for birdseye)")
     p.add_argument("--seed", type=int, default=0, help="Seed the pile; omit for a random one.")
+    p.add_argument("--usd", action="store_true",
+                   help="render the all-USD tool variant (tool_sort_usd_env)")
     args = p.parse_args()
 
-    out = args.out or (DEFAULT_OUT if args.view == "birdseye" else f"/tmp/tool_sort_{args.view}.png")
-    size = render(args.view, out, seed=args.seed)
+    default_birdseye = USD_DEFAULT_OUT if args.usd else DEFAULT_OUT
+    out = args.out or (default_birdseye if args.view == "birdseye"
+                       else f"/tmp/tool_sort_{args.view}.png")
+    size = render(args.view, out, seed=args.seed, usd=args.usd)
     print(f"{args.view} -> {out}  {size[0]}x{size[1]}  {os.path.getsize(out) / 1e6:.2f} MB")
 
 

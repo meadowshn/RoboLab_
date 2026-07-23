@@ -95,6 +95,8 @@ def generate_scene_screenshots(
     if ignore_files:
         usds = [u for u in usds if os.path.basename(str(u)) not in ignore_files]
 
+    camera_roll_deg = 0.0
+    straight_down = False
     if view == "front":
         camera_position = (1, 0, 0.7)
         camera_target = (0.5, 0.0, 0.0)
@@ -102,8 +104,15 @@ def generate_scene_screenshots(
         camera_position = (-0.3, 0.3, 0.7)
         camera_target = (0.5, 0.0, 0.0)
     elif view == "top":
-        camera_position = (0.5, 0, 1)
-        camera_target = (0.5, 0.0, 0.0)
+        # Near-overhead: offset ~9 deg off vertical so set_camera_view has a
+        # well-defined up (a perfectly straight-down eye is degenerate and
+        # renders off-frame). Reads as a birdseye.
+        camera_position = (0.4, 0, 1.2)
+        camera_target = (0.6, 0.0, 0.0)
+        # Rotate the overhead so the source (tools) bin sits on the left, matching
+        # the MuJoCo birdseye. With this near-overhead camera the source bin is
+        # already on the left at 0 deg; +90 => CCW, -90 => CW if adjustment needed.
+        camera_roll_deg = 0.0
     else:
         raise ValueError(f"Invalid view: {view}")
 
@@ -117,6 +126,8 @@ def generate_scene_screenshots(
             camera_position=camera_position,
             camera_target=camera_target,
             add_lighting=add_lighting,
+            camera_roll_deg=camera_roll_deg,
+            straight_down=straight_down,
         )
         print(f"Rendered {usd_file} to {output_path}")
 

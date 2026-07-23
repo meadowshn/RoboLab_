@@ -43,3 +43,7 @@ pyrightconfig.json
 .claude/scheduled_tasks.lock
 .claude/agents
 .claude/commands
+
+# Local run artifacts
+gap_run_videos/
+*.zip

@@ -1,0 +1,48 @@
+Sketchfab Object Assets
+
+This directory contains 3D object models in USD format that are derivative
+works of models downloaded from Sketchfab (https://sketchfab.com).
+
+Each model retains the license assigned by its original author. Attribution
+for every model in this directory is listed below, and must be preserved if
+these assets are redistributed.
+
+Modifications: converted from glTF to USD format; rotated from Y-up to Z-up;
+uniformly scaled to real-world metres; recentred on the origin; collision
+geometry and physics properties added.
+
+=======================================================================
+
+syringe.usd
+-----------
+
+This work is based on "PSX Adrenaline Syringe"
+(https://sketchfab.com/3d-models/psx-adrenaline-syringe-97547a325dfc499cb3ffbb8abaa17c2a)
+by lucamuller2004 (https://sketchfab.com/lucamuller2004)
+licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+License type: CC-BY-4.0
+Requirements: Author must be credited. Commercial use is allowed.
+
+=======================================================================
+
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+You are free to:
+
+  Share -- copy and redistribute the material in any medium or format
+  Adapt -- remix, transform, and build upon the material for any purpose,
+           even commercially.
+
+Under the following terms:
+
+  Attribution -- You must give appropriate credit, provide a link to the
+  license, and indicate if changes were made. You may do so in any
+  reasonable manner, but not in any way that suggests the licensor
+  endorses you or your use.
+
+  No additional restrictions -- You may not apply legal terms or
+  technological measures that legally restrict others from doing anything
+  the license permits.
+
+Full license text: http://creativecommons.org/licenses/by/4.0/legalcode

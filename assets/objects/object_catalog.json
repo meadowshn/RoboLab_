@@ -4448,6 +4448,70 @@
     "dataset": "objaverse"
   },
   {
+    "name": "round_nut",
+    "usd_path": "assets/objects/robosuite/round_nut/round_nut.usda",
+    "prim_path": "/round_nut",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "",
+    "description": "",
+    "dims": [
+      0.1391148529946804,
+      0.1077297106385231,
+      0.019999999552965164
+    ],
+    "mass": 0.05000000074505806,
+    "density": null,
+    "dynamic_friction": null,
+    "static_friction": null,
+    "restitution": null,
+    "dataset": "robosuite"
+  },
+  {
+    "name": "syringe",
+    "usd_path": "assets/objects/sketchfab/syringe.usd",
+    "prim_path": "/syringe",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "syringe",
+    "description": "Low-poly PSX-style adrenaline syringe",
+    "dims": [
+      0.029105573892593384,
+      0.14499999582767487,
+      0.019725829362869263
+    ],
+    "mass": 0.05000000074505806,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "sketchfab"
+  },
+  {
     "name": "antiquelvase",
     "usd_path": "assets/objects/vomp/antiquelvase/antiquelvase.usd",
     "prim_path": "/antiquelvase",
