@@ -1,6 +1,6 @@
 # Object Datasets
 
-Available USD objects: 299 objects across 7 datasets. Datasets: hope, handal, hot3d, ycb, vomp, fruits_veggies, sketchfab
+Available USD objects: 300 objects across 7 datasets. Datasets: hope, handal, hot3d, ycb, vomp, fruits_veggies, sketchfab
 
 | USD Name | Dataset | Image Preview | Description | mass (kg) | density (kg/m^3) | dyn. friction | stat. friction | restitution |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -84,6 +84,7 @@ Available USD objects: 299 objects across 7 datasets. Datasets: hope, handal, ho
 | storage_box | hot3d | <img src="_images/hot3d/storage_box.png" alt="storage_box.png" width="120" height="120"> | This storage box has a rectangular shape with a smooth, light-colored wooden exterior. It features an open front for accessing contents and appears to have a soft padding or lining visible on the inside. | 1.50 | N/A | 2.0 | 2.0 | 0.1 |
 | wooden_bowl | hot3d | <img src="_images/hot3d/wooden_bowl.png" alt="wooden_bowl.png" width="120" height="120"> | The bowl has a smooth, rounded shape with a warm, natural wood finish. Its surface features intricate patterns created by the grain of the wood, showcasing various shades of brown. | 0.50 | N/A | 2.0 | 2.0 | 0.1 |
 | wooden_spoons | hot3d | <img src="_images/hot3d/wooden_spoons.png" alt="wooden_spoons.png" width="120" height="120"> | These wooden spoons have a smooth, light brown finish and feature a simple, elegant design. They come in various shapes, including flat and rounded heads, ideal for stirring and serving. | 0.20 | N/A | 2.0 | 2.0 | 0.1 |
+| sealed_syringe_disposal_box | sketchfab | <img src="_images/sketchfab/sealed_syringe_disposal_box.png" alt="sealed_syringe_disposal_box.png" width="120" height="120"> | Sealed sharps disposal box for used syringes | 0.25 | N/A | 5.0 | 5.0 | 0.1 |
 | syringe | sketchfab | <img src="_images/sketchfab/syringe.png" alt="syringe.png" width="120" height="120"> | Low-poly PSX-style adrenaline syringe | 0.05 | N/A | 5.0 | 5.0 | 0.1 |
 | antiquelvase | vomp | <img src="_images/vomp/antiquelvase.png" alt="antiquelvase.png" width="120" height="120"> | This antique vase is crafted from opaque stone, featuring intricate carvings and a weathered patina. Its muted earth tones and classic silhouette evoke a sense of timeless elegance and historical charm. | 0.00 | 2850.00 | 2.0 | 2.0 | 0.1 |
 | antiquelvasesmall | vomp | <img src="_images/vomp/antiquelvasesmall.png" alt="antiquelvasesmall.png" width="120" height="120"> | This small antique vase is crafted from opaque stone, featuring intricate carvings and a smooth, rounded body. Its muted earth tones give it a timeless, elegant appearance, perfect for displaying delicate flowers. | 0.00 | 2850.00 | 2.0 | 2.0 | 0.1 |
@@ -304,4 +305,4 @@ Available USD objects: 299 objects across 7 datasets. Datasets: hope, handal, ho
 | tuna_can | ycb | <img src="_images/ycb/tuna_can.png" alt="tuna_can.png" width="120" height="120"> | The can is cylindrical with a metallic surface featuring a vibrant blue label. It has text indicating the contents, nutritional information, and branding, along with a design that includes a cartoon fish. | 0.20 | N/A | 2.0 | 2.0 | 0.1 |
 | wood_block | ycb | <img src="_images/ycb/wood_block.png" alt="wood_block.png" width="120" height="120"> | The object is a rectangular block made of light-colored wood, with a smooth surface. It has straight edges and a natural wood grain texture, showcasing a warm, beige hue. | 2.50 | N/A | 2.0 | 2.0 | 0.1 |
 
-This table was generated automatically from CSV data. Last updated: 2026-07-22 02:12:25
+This table was generated automatically from CSV data. Last updated: 2026-07-23 23:19:58

@@ -443,6 +443,13 @@ class ToolSortPickPlace(SingleArmEnv):
         floor.set("texture", "tex-concrete")
         floor.set("texrepeat", "8 8")
         floor.set("reflectance", "0.05")
+        # Sealed-concrete charcoal, same rgba-multiplies-texture trick as the
+        # bench above. Untinted, the pale concrete sits at nearly the same value
+        # as the steel walls, so floor and walls read as one continuous grey
+        # once both are in frame -- which they are as soon as the arena backdrop
+        # is included (mujoco_to_usd.py --backdrop). Darkening the floor is what
+        # puts an edge back between them.
+        floor.set("rgba", "0.34 0.34 0.37 1")
 
         # Walls get the scratched plate too, for the same reason as the bench --
         # tex-steel-brushed streaks radially across the large rotated wall boxes.

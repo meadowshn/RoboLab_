@@ -24,6 +24,10 @@ PyYAML
 pandas
 pyarrow
 
+# Mesh import tooling (assets/objects/_utils/*_import)
+trimesh
+fast_simplification  # backs trimesh's simplify_quadric_decimation; without it colliders are written at full resolution
+
 # Misc
 tqdm
 tyro

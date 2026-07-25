@@ -1,0 +1,24 @@
+<mujoco model="flathead_screwdriver">
+  <!-- The flathead screwdriver has a moulded grip handle in teal and black, with a slim steel shaft ending in a flat blade tip. -->
+  <!-- Author: AleixoAlonso -->
+  <!-- Source: https://sketchfab.com/3d-models/flathead-screwdriver-240935915a744929914369cc12816ab2 -->
+  <asset>
+    <texture name="flathead_screwdriver_tex" type="2d" file="textures/diffuse.png"/>
+    <material name="flathead_screwdriver_mat" texture="flathead_screwdriver_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="flathead_screwdriver_mesh" file="meshes/flathead_screwdriver.obj"/>
+  </asset>
+
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom pos="-0.000000 -0.000000 -0.000000" type="mesh" mesh="flathead_screwdriver_mesh"
+              material="flathead_screwdriver_mat" mass="0.120000" group="0" condim="4"
+              friction="2.000 0.005 0.0001"
+              solimp="0.998 0.998 0.001" solref="0.001 1"/>
+      </body>
+      <site name="bottom_site" pos="0 0 -0.012134" rgba="0 0 0 0" size="0.005"/>
+      <site name="top_site" pos="0 0 0.012134" rgba="0 0 0 0" size="0.005"/>
+      <site name="horizontal_radius_site" pos="0.099002 0 0" rgba="0 0 0 0" size="0.005"/>
+    </body>
+  </worldbody>
+</mujoco>

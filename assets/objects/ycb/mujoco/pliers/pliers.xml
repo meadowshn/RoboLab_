@@ -1,0 +1,24 @@
+<mujoco model="pliers">
+  <!-- Steel pliers with serrated jaws and moulded grips. -->
+  <!-- Author: FelikinRuslan -->
+  <!-- Source: https://sketchfab.com/3d-models/tools-pack-free-751df614c64f4cbeb4d9f9ea611e5715 -->
+  <asset>
+    <texture name="pliers_tex" type="2d" file="textures/diffuse.png"/>
+    <material name="pliers_mat" texture="pliers_tex" specular="0.2" shininess="0.1"/>
+    <mesh name="pliers_mesh" file="meshes/pliers.obj"/>
+  </asset>
+
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom pos="-0.000000 -0.000000 0.000000" type="mesh" mesh="pliers_mesh"
+              material="pliers_mat" mass="0.300000" group="0" condim="4"
+              friction="2.000 0.005 0.0001"
+              solimp="0.998 0.998 0.001" solref="0.001 1"/>
+      </body>
+      <site name="bottom_site" pos="0 0 -0.006123" rgba="0 0 0 0" size="0.005"/>
+      <site name="top_site" pos="0 0 0.006123" rgba="0 0 0 0" size="0.005"/>
+      <site name="horizontal_radius_site" pos="0.109123 0 0" rgba="0 0 0 0" size="0.005"/>
+    </body>
+  </worldbody>
+</mujoco>

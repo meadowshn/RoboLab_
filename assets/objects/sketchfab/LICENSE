@@ -16,13 +16,20 @@ geometry and physics properties added.
 syringe.usd
 -----------
 
-This work is based on "PSX Adrenaline Syringe"
-(https://sketchfab.com/3d-models/psx-adrenaline-syringe-97547a325dfc499cb3ffbb8abaa17c2a)
-by lucamuller2004 (https://sketchfab.com/lucamuller2004)
+This work is based on "Syringe"
+(https://sketchfab.com/3d-models/syringe-b76be5e0927040008050d7eae6dd2836)
+by Alex Birdman (https://sketchfab.com/gtvorets)
 licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
 
 License type: CC-BY-4.0
 Requirements: Author must be credited. Commercial use is allowed.
+
+Converted from assets/objects/_sources/syringe.zip, the same source the MuJoCo
+asset in assets/objects/ycb/mujoco/syringe is built from -- the two meshes are
+vertex-for-vertex identical, so both simulators use the same syringe. It
+replaced "PSX Adrenaline Syringe" by lucamuller2004, a different model that had
+been converted under this name; that asset is in the git history if wanted, but
+its source zip was never archived under _sources/.
 
 =======================================================================
 

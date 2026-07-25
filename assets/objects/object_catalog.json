@@ -4480,6 +4480,38 @@
     "dataset": "robosuite"
   },
   {
+    "name": "sealed_syringe_disposal_box",
+    "usd_path": "assets/objects/basic/sealed_syringe_disposal_box.usd",
+    "prim_path": "/sealed_syringe_disposal_box",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload": [],
+    "rigid_body": true,
+    "static_body": false,
+    "class": "disposal_box",
+    "description": "Hollow sharps disposal box with a circular drop hole in its lid",
+    "dims": [
+      0.0969960018992424,
+      0.17406600713729858,
+      0.18000000715255737
+    ],
+    "mass": 0.4,
+    "density": 0.0,
+    "dynamic_friction": 5.0,
+    "static_friction": 5.0,
+    "restitution": 0.10000000149011612,
+    "dataset": "basic"
+  },
+  {
     "name": "syringe",
     "usd_path": "assets/objects/sketchfab/syringe.usd",
     "prim_path": "/syringe",
@@ -4498,11 +4530,11 @@
     "rigid_body": true,
     "static_body": false,
     "class": "syringe",
-    "description": "Low-poly PSX-style adrenaline syringe",
+    "description": "Disposable medical syringe with graduated barrel",
     "dims": [
-      0.029105573892593384,
-      0.14499999582767487,
-      0.019725829362869263
+      0.023566026240587234,
+      0.15000000596046448,
+      0.013602890074253082
     ],
     "mass": 0.05000000074505806,
     "density": 0.0,

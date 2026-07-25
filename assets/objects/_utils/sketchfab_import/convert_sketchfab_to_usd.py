@@ -104,6 +104,10 @@ def load_mesh(path):
         mesh = loaded
     if mesh.faces is None or len(mesh.faces) == 0:
         sys.exit(f"ERROR: {path} has no triangles")
+    # STL stores three unshared vertices per triangle, so an 86k-tri box arrives as
+    # 258k points and lands in the USD that way. Merging is lossless here: trimesh
+    # keeps vertices that differ in UV or normal split, so textured glTF is unaffected.
+    mesh.merge_vertices()
     return mesh
 
 
@@ -133,9 +137,14 @@ def orient_and_scale(mesh, src_up, target_size, rotate=None):
 
 
 def decimate(mesh, target_faces):
-    """Best-effort decimation for the collision mesh; returns the input on failure."""
+    """Best-effort decimation for the collision mesh; returns the input on failure.
+
+    Failure is loud: a full-resolution collider still loads, so a silent fallback
+    just means every scene using the asset pays the PhysX cook cost forever.
+    """
     if not target_faces or len(mesh.faces) <= target_faces:
         return mesh
+    errors = []
     for attempt in (
         lambda: mesh.simplify_quadric_decimation(face_count=target_faces),
         lambda: mesh.simplify_quadric_decimation(target_faces),
@@ -144,8 +153,13 @@ def decimate(mesh, target_faces):
             out = attempt()
             if out is not None and len(out.faces) > 0:
                 return out
-        except Exception:
+        except Exception as e:
+            errors.append(f"{type(e).__name__}: {e}")
             continue
+    print(f"WARNING: collider decimation failed, keeping {len(mesh.faces)} tris.\n"
+          f"         {'; '.join(dict.fromkeys(errors)) or 'no usable result'}\n"
+          f"         `simplify_quadric_decimation` needs `fast_simplification` installed.",
+          file=sys.stderr)
     return mesh
 
 

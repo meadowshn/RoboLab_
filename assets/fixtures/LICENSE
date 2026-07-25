@@ -1,0 +1,46 @@
+Fixture Assets
+
+This notice covers ONLY the three files listed below. It makes no claim about
+anything else in this directory -- the other fixtures and textures here predate
+it and their provenance has not been reviewed.
+
+industrial_arena.usd
+textures/gray-plaster.png     - concrete floor
+textures/steel-scratched.png  - wall panels
+------------------------------------------------------------------------
+
+The arena geometry and these two textures originate from robosuite
+(https://github.com/ARISE-Initiative/robosuite), which is distributed under the
+MIT License. They were extracted from a MuJoCo scene export by
+assets/scenes/_utils/make_industrial_arena.py; the textures are copied verbatim
+from robosuite/models/assets/textures/. They are redistributed here under the
+MIT terms below, which require that this notice travel with them.
+
+The copies exist because the scene they came from referenced the textures by a
+path inside a Python virtualenv, which is neither in version control nor stable
+across setups.
+
+=======================================================================
+
+MIT License
+
+Copyright (c) 2022 Stanford Vision and Learning Lab and UT Robot Perception and
+Learning Lab
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALING IN THE
+SOFTWARE.
