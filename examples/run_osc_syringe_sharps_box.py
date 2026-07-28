@@ -34,17 +34,39 @@ dropped:
     descent target is computed from the syringe's live bounding box after the
     stand-up move, not from the grasp.
 
-STATUS -- this script has never been executed. Isaac Sim cannot start on the
-machine it was written on: the RTX renderer segfaults at
-``createDLSSContext`` because an A100 has no RT cores, and the crash is in
-plugin pre-startup, before any ``--/rtx/post/...`` setting is read. Every number
-below follows from the asset geometry (verified offline: the aperture admits the
-syringe with 15.7 mm of radial clearance, and the 0.150 m syringe fits the
-0.172 m cavity), but the arm has not been driven through it. Expect the
-waypoint z values and ``--yaw_offset_deg`` to need a pass on real hardware.
+STATUS -- run and passing headless on an A100: ``object_enclosed`` scores True,
+reproducibly (three consecutive runs, syringe settling at (0.561, -0.208, 0.010)
+inside the cavity). The earlier note that Isaac Sim could not start here was
+wrong about the general case: it launches fine physics-only, which is all this
+demo needs since it requests no cameras. The RTX renderer is still untested on
+this host, so ``--enable_cameras`` may well hit the DLSS problem.
+
+Driving the arm through the motion corrected three things that the offline
+geometry check could not have caught, all in the pick rather than the post:
+
+  * ``--yaw_offset_deg`` was 90, which closes the fingers *along* the barrel.
+    The Robotiq fingers separate along the axis 90 deg from the commanded
+    gripper yaw, not along it, so the offset that closes across the barrel is
+    180. At 90 the gripper shut on air and the syringe never moved.
+
+  * ``--z_grasp`` was 0.175, about 7 mm too high -- that is a fingertip height
+    of 27 mm against a barrel whose top is at 13.6 mm, so the pads closed just
+    over it. The fingertips touch the table at a commanded z of ~0.148, and
+    0.168 was measured to grip; below ~0.160 the gripper swipes the syringe off
+    the bench instead.
+
+  * The stand-up rotation displaces the syringe from the flange, which the
+    original waypoints did not account for. See the comment at ``over_aperture``.
 
 Run ``--probe`` to report the grasp, aperture and reach geometry and exit
 without stepping.
+
+There is no video from this script: ``--enable_cameras`` needs the RTX renderer,
+which crashes on this host. To see the run, replay the ``traj.npz`` it saves with
+``assets/scenes/_utils/render_traj_pyrender.py``, which rasterizes the logged
+poses offline. Stop it before the end -- the success predicate fires at about
+step 423 of 540 and the arm curls up over the steps after it, because this script
+keeps stepping a terminated episode.
 """
 import argparse
 import cv2  # noqa: F401  must import before isaaclab
@@ -64,17 +86,20 @@ parser.add_argument("--task", type=str, default="SyringeInSharpsBoxTask")
 parser.add_argument("--probe", action="store_true", help="report grasp/aperture geometry, then exit")
 parser.add_argument("--out", type=str, default="output/osc_syringe_sharps_box")
 parser.add_argument("--hold_steps", type=int, default=60, help="steps per waypoint")
-parser.add_argument("--z_grasp", type=float, default=0.175,
-                    help="flange z at grasp. The syringe is only 13.6 mm thick, so this sits "
-                         "lower than the hammer demo's 0.18.")
+parser.add_argument("--z_grasp", type=float, default=0.168,
+                    help="flange z at grasp. Measured, not guessed: the fingertips touch the "
+                         "table at a commanded z of ~0.148, so this puts them ~20 mm up, "
+                         "straddling the 13.6 mm barrel. 0.175 closes above it and misses.")
 parser.add_argument("--z_travel", type=float, default=0.40, help="flange z for travel / lift")
 parser.add_argument("--rim_clearance", type=float, default=0.01,
                     help="gap between the syringe's lower end and the lid at release")
 parser.add_argument("--upright_height", type=float, default=0.14,
                     help="flange height above the lid rim while standing the syringe up")
-parser.add_argument("--yaw_offset_deg", type=float, default=90.0,
-                    help="offset added to the OBB long-axis yaw (90 => fingers close across "
-                         "the barrel). Flip by +/-90 if it grabs along the barrel instead.")
+parser.add_argument("--yaw_offset_deg", type=float, default=180.0,
+                    help="offset added to the OBB long-axis yaw. The Robotiq fingers separate "
+                         "along the axis 90 deg from the commanded gripper yaw, so 180 (not 90) "
+                         "is what closes them across the barrel. Flip by +/-90 if it grabs "
+                         "along the barrel instead.")
 AppLauncher.add_app_launcher_args(parser)
 args_cli, _ = parser.parse_known_args()
 # Physics-only: no cameras (the RTX renderer is not usable on this class of host).
@@ -131,6 +156,12 @@ def grasp_from_obb(world, object_name, env_id=0):
     _, _, vt = np.linalg.svd(pts - pts.mean(axis=0))
     long_axis = vt[0]
     return c[0], c[1], c[2], math.atan2(long_axis[1], long_axis[0])
+
+
+def centroid_xy(world, object_name, env_id=0):
+    """World (x, y) of the object's bounding-box centre, as it is oriented now."""
+    _, centroid = world.get_bbox(object_name, env_id=env_id)
+    return float(centroid[0]), float(centroid[1])
 
 
 def lowest_z(world, object_name, env_id=0):
@@ -251,8 +282,21 @@ def main():
     # doing it over the box risks clipping the rim.
     go_to("stand_upright", (sx, sy, Z_HIGH), upright_base, CLOSE)
 
+    # Standing the syringe up does not just rotate it in place: the fingers sit
+    # about 0.15 m below the eef frame, so the 90 deg rotation about x swings
+    # that vertical offset out into the horizontal plane. The syringe ends up a
+    # sixth of a metre from the flange in y, and commanding the flange to the
+    # aperture drops it on the bench beside the box. Measure the offset once the
+    # upright pose has settled and aim the flange off by it, so that it is the
+    # *syringe* that ends up over the hole rather than the wrist.
+    fx, fy = (float(v) for v in frames.data.target_pos_w[0, eef_idx, :2].cpu())
+    cx, cy = centroid_xy(world, "syringe", env_id=0)
+    dx, dy = cx - fx, cy - fy
+    print(f"    upright syringe sits ({dx:+.3f}, {dy:+.3f}) from the flange in xy; "
+          f"aiming the flange at ({ax - dx:.3f}, {ay - dy:.3f})")
+
     # Over the aperture, still high, then measure how far it actually hangs.
-    go_to("over_aperture", (ax, ay, rim + args_cli.upright_height), upright_base, CLOSE)
+    go_to("over_aperture", (ax - dx, ay - dy, rim + args_cli.upright_height), upright_base, CLOSE)
     flange_z = float(frames.data.target_pos_w[0, eef_idx, 2].cpu())
     hang = flange_z - lowest_z(world, "syringe", env_id=0)
     z_post = rim + args_cli.rim_clearance + hang
@@ -260,9 +304,9 @@ def main():
 
     # Bring the lower end to just over the lid so it drops through the hole
     # rather than into it from a height, then let go.
-    go_to("post", (ax, ay, z_post), upright_base, CLOSE)
-    go_to("release", (ax, ay, z_post), upright_base, OPEN)
-    go_to("retract", (ax, ay, rim + 0.22), upright_base, OPEN)
+    go_to("post", (ax - dx, ay - dy, z_post), upright_base, CLOSE)
+    go_to("release", (ax - dx, ay - dy, z_post), upright_base, OPEN)
+    go_to("retract", (ax - dx, ay - dy, rim + 0.22), upright_base, OPEN)
 
     # ── Did it actually go in? ───────────────────────────────────────────────
     # Scored with the task's own success predicate rather than a bespoke

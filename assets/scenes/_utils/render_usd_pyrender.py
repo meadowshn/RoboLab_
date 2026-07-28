@@ -132,107 +132,122 @@ def _local_geometry(prim):
     return None
 
 
+def gprim_mesh(prim, stage, scene_dir, transform):
+    """One unwelded trimesh.Trimesh for a drawable gprim, or None if it is not one.
+
+    `transform` is the 4x4 applied to the prim's local points. `load_parts`
+    passes the prim's world matrix, which bakes the scene's rest pose in. A
+    caller animating a body instead wants its geometry in that *body's* frame,
+    so that a per-frame pose can be applied on top -- hence the parameter rather
+    than a hardcoded ComputeLocalToWorldTransform. See
+    render_traj_pyrender.py, which passes inv(body_world) @ prim_world.
+    """
+    imageable = UsdGeom.Imageable(prim)
+    # `guide` is non-rendering by definition: object assets put their coarse
+    # collision hull there, and scenes use it for ground planes. Drawing it
+    # buries the visual mesh under the collider.
+    if imageable.ComputePurpose() == UsdGeom.Tokens.guide:
+        return None
+    # Scenes hide the collision-only ground plane rather than marking it
+    # guide; without this a 50 m quad swallows the frame. Cheap to check
+    # here, and it matters more now that analytic gprims are drawn too.
+    if imageable.ComputeVisibility() == UsdGeom.Tokens.invisible:
+        return None
+    geom = _local_geometry(prim)
+    if geom is None:
+        return None
+    pts, tris = geom
+
+    pts_h = np.hstack([pts, np.ones((len(pts), 1))])
+    pts_world = (pts_h @ np.asarray(transform, dtype=float).T)[:, :3]
+
+    # Unweld: one vertex per face-corner, so faceVarying UVs need no interpolation.
+    flat_idx = tris.reshape(-1)
+    verts = pts_world[flat_idx]
+    faces = np.arange(len(flat_idx)).reshape(-1, 3)
+
+    # Analytic gprims are only ever fixtures here, so they take the dark
+    # FIXTURE_COLOR while meshes keep the neutral prop default.
+    default = np.array([0.7, 0.7, 0.7]) if prim.GetTypeName() == "Mesh" else np.array(FIXTURE_COLOR)
+    color_attr = prim.GetAttribute("primvars:displayColor")
+    authored = color_attr.Get() if color_attr else None
+    color = np.array(authored[0]) if authored else default
+    # `uniform` displayColor carries one value per face rather than one for
+    # the whole mesh. The sharps box uses it to darken its cavity, which is
+    # the only thing that makes its drop hole visible to this renderer, so
+    # taking element 0 and discarding the rest would paint the box solid
+    # yellow again. Vertices are already unwelded 3-per-face, so the per-face
+    # colours expand straight onto them.
+    per_face = np.repeat(np.array(authored), 3, axis=0) if (
+        authored is not None and len(authored) == len(tris)) else None
+
+    tex_path, uvs, tex_scale = None, None, None
+    st_attr = prim.GetAttribute("primvars:st")
+    if st_attr and st_attr.Get():
+        # faceVarying: already one UV per face-corner, in the same order as
+        # faceVertexIndices -- so it lines up with `verts` with no reindexing.
+        uvs = np.array(st_attr.Get())
+        rel = prim.GetRelationship("material:binding")
+        targets = rel.GetTargets() if rel else []
+        if targets:
+            material = stage.GetPrimAtPath(targets[0])
+            # Two material conventions live side by side in this repo, and
+            # only checking the first left every Sketchfab-converted asset
+            # untextured -- the syringe rendered flat grey while its 2048px
+            # diffuse map sat unused on disk. mujoco_to_usd.py writes a
+            # UsdUVTexture child named `Tex` holding `inputs:file`;
+            # convert_sketchfab_to_usd.py writes an MDL `OmniPBR` shader
+            # holding `inputs:diffuse_texture`.
+            candidates = [stage.GetPrimAtPath(targets[0].AppendChild("Tex"))]
+            candidates += material.GetChildren() if material else []
+            for shader in candidates:
+                if not (shader and shader.IsValid()):
+                    continue
+                for file_input, tint_input in (("inputs:file", "inputs:scale"),
+                                               ("inputs:diffuse_texture", "inputs:diffuse_tint")):
+                    file_attr = shader.GetAttribute(file_input)
+                    if not (file_attr and file_attr.Get()):
+                        continue
+                    asset = file_attr.Get()
+                    # `resolvedPath` is relative to the layer that authored
+                    # it, which is the asset USD, not the scene -- joining
+                    # against scene_dir only works for inlined geometry.
+                    tex_path = asset.resolvedPath or os.path.normpath(
+                        os.path.join(scene_dir, str(asset.path)))
+                    tint_attr = shader.GetAttribute(tint_input)
+                    if tint_attr and tint_attr.Get():
+                        tex_scale = np.array(tint_attr.Get(), dtype=float)[:3]
+                    break
+                if tex_path:
+                    break
+
+    if uvs is not None and tex_path and os.path.exists(tex_path):
+        img = Image.open(tex_path).convert("RGB")
+        if tex_scale is not None:
+            # UsdUVTexture:scale multiplies the sampled texel; bake it in,
+            # since trimesh/pyrender has no equivalent input.
+            arr = np.asarray(img, dtype=float) * tex_scale
+            img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+        visual = trimesh.visual.TextureVisuals(uv=uvs, image=img)
+    else:
+        vcolors = (np.hstack([per_face, np.ones((len(per_face), 1))])
+                   if per_face is not None
+                   else np.tile(np.append(color, 1.0), (len(verts), 1)))
+        visual = trimesh.visual.ColorVisuals(vertex_colors=vcolors)
+
+    mesh = trimesh.Trimesh(vertices=verts, faces=faces, visual=visual, process=False)
+    return mesh
+
+
 def load_parts(usd_path):
     """Yield one unwelded trimesh.Trimesh per drawable gprim, already in world space."""
     stage = Usd.Stage.Open(usd_path)
     scene_dir = os.path.dirname(os.path.abspath(usd_path))
     parts = []
     for prim in stage.Traverse():
-        imageable = UsdGeom.Imageable(prim)
-        # `guide` is non-rendering by definition: object assets put their coarse
-        # collision hull there, and scenes use it for ground planes. Drawing it
-        # buries the visual mesh under the collider.
-        if imageable.ComputePurpose() == UsdGeom.Tokens.guide:
+        mesh = gprim_mesh(prim, stage, scene_dir, _world_matrix(prim))
+        if mesh is None:
             continue
-        # Scenes hide the collision-only ground plane rather than marking it
-        # guide; without this a 50 m quad swallows the frame. Cheap to check
-        # here, and it matters more now that analytic gprims are drawn too.
-        if imageable.ComputeVisibility() == UsdGeom.Tokens.invisible:
-            continue
-        geom = _local_geometry(prim)
-        if geom is None:
-            continue
-        pts, tris = geom
-
-        W = _world_matrix(prim)
-        pts_h = np.hstack([pts, np.ones((len(pts), 1))])
-        pts_world = (pts_h @ W.T)[:, :3]
-
-        # Unweld: one vertex per face-corner, so faceVarying UVs need no interpolation.
-        flat_idx = tris.reshape(-1)
-        verts = pts_world[flat_idx]
-        faces = np.arange(len(flat_idx)).reshape(-1, 3)
-
-        # Analytic gprims are only ever fixtures here, so they take the dark
-        # FIXTURE_COLOR while meshes keep the neutral prop default.
-        default = np.array([0.7, 0.7, 0.7]) if prim.GetTypeName() == "Mesh" else np.array(FIXTURE_COLOR)
-        color_attr = prim.GetAttribute("primvars:displayColor")
-        authored = color_attr.Get() if color_attr else None
-        color = np.array(authored[0]) if authored else default
-        # `uniform` displayColor carries one value per face rather than one for
-        # the whole mesh. The sharps box uses it to darken its cavity, which is
-        # the only thing that makes its drop hole visible to this renderer, so
-        # taking element 0 and discarding the rest would paint the box solid
-        # yellow again. Vertices are already unwelded 3-per-face, so the per-face
-        # colours expand straight onto them.
-        per_face = np.repeat(np.array(authored), 3, axis=0) if (
-            authored is not None and len(authored) == len(tris)) else None
-
-        tex_path, uvs, tex_scale = None, None, None
-        st_attr = prim.GetAttribute("primvars:st")
-        if st_attr and st_attr.Get():
-            # faceVarying: already one UV per face-corner, in the same order as
-            # faceVertexIndices -- so it lines up with `verts` with no reindexing.
-            uvs = np.array(st_attr.Get())
-            rel = prim.GetRelationship("material:binding")
-            targets = rel.GetTargets() if rel else []
-            if targets:
-                material = stage.GetPrimAtPath(targets[0])
-                # Two material conventions live side by side in this repo, and
-                # only checking the first left every Sketchfab-converted asset
-                # untextured -- the syringe rendered flat grey while its 2048px
-                # diffuse map sat unused on disk. mujoco_to_usd.py writes a
-                # UsdUVTexture child named `Tex` holding `inputs:file`;
-                # convert_sketchfab_to_usd.py writes an MDL `OmniPBR` shader
-                # holding `inputs:diffuse_texture`.
-                candidates = [stage.GetPrimAtPath(targets[0].AppendChild("Tex"))]
-                candidates += material.GetChildren() if material else []
-                for shader in candidates:
-                    if not (shader and shader.IsValid()):
-                        continue
-                    for file_input, tint_input in (("inputs:file", "inputs:scale"),
-                                                   ("inputs:diffuse_texture", "inputs:diffuse_tint")):
-                        file_attr = shader.GetAttribute(file_input)
-                        if not (file_attr and file_attr.Get()):
-                            continue
-                        asset = file_attr.Get()
-                        # `resolvedPath` is relative to the layer that authored
-                        # it, which is the asset USD, not the scene -- joining
-                        # against scene_dir only works for inlined geometry.
-                        tex_path = asset.resolvedPath or os.path.normpath(
-                            os.path.join(scene_dir, str(asset.path)))
-                        tint_attr = shader.GetAttribute(tint_input)
-                        if tint_attr and tint_attr.Get():
-                            tex_scale = np.array(tint_attr.Get(), dtype=float)[:3]
-                        break
-                    if tex_path:
-                        break
-
-        if uvs is not None and tex_path and os.path.exists(tex_path):
-            img = Image.open(tex_path).convert("RGB")
-            if tex_scale is not None:
-                # UsdUVTexture:scale multiplies the sampled texel; bake it in,
-                # since trimesh/pyrender has no equivalent input.
-                arr = np.asarray(img, dtype=float) * tex_scale
-                img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
-            visual = trimesh.visual.TextureVisuals(uv=uvs, image=img)
-        else:
-            vcolors = (np.hstack([per_face, np.ones((len(per_face), 1))])
-                       if per_face is not None
-                       else np.tile(np.append(color, 1.0), (len(verts), 1)))
-            visual = trimesh.visual.ColorVisuals(vertex_colors=vcolors)
-
-        mesh = trimesh.Trimesh(vertices=verts, faces=faces, visual=visual, process=False)
         group = prim.GetPath().pathString.split("/")[2]  # e.g. "bin1", "hammer_0_main", "world"
         parts.append((mesh, group))
     return parts
